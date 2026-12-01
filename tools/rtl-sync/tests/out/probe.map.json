@@ -1,0 +1,1084 @@
+{
+ "bits": {
+  "$paramod\\counter\\W=s32'00000000000000000000000000000100#\"1\"": {
+   "constant": "1",
+   "kind": "const",
+   "owners": []
+  },
+  "$paramod\\counter\\W=s32'00000000000000000000000000000100#10": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 1,
+     "module": "$paramod\\counter\\W=s32'00000000000000000000000000000100",
+     "name": "$add$Lab_Bear2/samples/probe/probe.v:10$11",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "$paramod\\counter\\W=s32'00000000000000000000000000000100#11": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 2,
+     "module": "$paramod\\counter\\W=s32'00000000000000000000000000000100",
+     "name": "$add$Lab_Bear2/samples/probe/probe.v:10$11",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "$paramod\\counter\\W=s32'00000000000000000000000000000100#12": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 3,
+     "module": "$paramod\\counter\\W=s32'00000000000000000000000000000100",
+     "name": "$add$Lab_Bear2/samples/probe/probe.v:10$11",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "$paramod\\counter\\W=s32'00000000000000000000000000000100#2": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "$paramod\\counter\\W=s32'00000000000000000000000000000100",
+     "name": "clk",
+     "object_kind": "port",
+     "pin": "clk"
+    }
+   ]
+  },
+  "$paramod\\counter\\W=s32'00000000000000000000000000000100#3": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "$paramod\\counter\\W=s32'00000000000000000000000000000100",
+     "name": "rst_n",
+     "object_kind": "port",
+     "pin": "rst_n"
+    }
+   ]
+  },
+  "$paramod\\counter\\W=s32'00000000000000000000000000000100#4": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "$paramod\\counter\\W=s32'00000000000000000000000000000100",
+     "name": "en",
+     "object_kind": "port",
+     "pin": "en"
+    }
+   ]
+  },
+  "$paramod\\counter\\W=s32'00000000000000000000000000000100#5": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "$paramod\\counter\\W=s32'00000000000000000000000000000100",
+     "name": "$auto$ff.cc:266:slice$24",
+     "object_kind": "cell",
+     "pin": "Q"
+    }
+   ]
+  },
+  "$paramod\\counter\\W=s32'00000000000000000000000000000100#6": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 1,
+     "module": "$paramod\\counter\\W=s32'00000000000000000000000000000100",
+     "name": "$auto$ff.cc:266:slice$24",
+     "object_kind": "cell",
+     "pin": "Q"
+    }
+   ]
+  },
+  "$paramod\\counter\\W=s32'00000000000000000000000000000100#7": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 2,
+     "module": "$paramod\\counter\\W=s32'00000000000000000000000000000100",
+     "name": "$auto$ff.cc:266:slice$24",
+     "object_kind": "cell",
+     "pin": "Q"
+    }
+   ]
+  },
+  "$paramod\\counter\\W=s32'00000000000000000000000000000100#8": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 3,
+     "module": "$paramod\\counter\\W=s32'00000000000000000000000000000100",
+     "name": "$auto$ff.cc:266:slice$24",
+     "object_kind": "cell",
+     "pin": "Q"
+    }
+   ]
+  },
+  "$paramod\\counter\\W=s32'00000000000000000000000000000100#9": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "$paramod\\counter\\W=s32'00000000000000000000000000000100",
+     "name": "$add$Lab_Bear2/samples/probe/probe.v:10$11",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "probe#\"1\"": {
+   "constant": "1",
+   "kind": "const",
+   "owners": []
+  },
+  "probe#10": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "probe",
+     "name": "$procdff$18",
+     "object_kind": "cell",
+     "pin": "Q"
+    }
+   ]
+  },
+  "probe#11": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "probe",
+     "name": "$eq$Lab_Bear2/samples/probe/probe.v:27$4",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "probe#12": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "probe",
+     "name": "u_cnt_b",
+     "object_kind": "cell",
+     "pin": "cnt"
+    }
+   ]
+  },
+  "probe#13": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 1,
+     "module": "probe",
+     "name": "u_cnt_b",
+     "object_kind": "cell",
+     "pin": "cnt"
+    }
+   ]
+  },
+  "probe#14": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 2,
+     "module": "probe",
+     "name": "u_cnt_b",
+     "object_kind": "cell",
+     "pin": "cnt"
+    }
+   ]
+  },
+  "probe#15": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 3,
+     "module": "probe",
+     "name": "u_cnt_b",
+     "object_kind": "cell",
+     "pin": "cnt"
+    }
+   ]
+  },
+  "probe#16": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "probe",
+     "name": "$eq$Lab_Bear2/samples/probe/probe.v:28$5",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "probe#2": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "probe",
+     "name": "clk",
+     "object_kind": "port",
+     "pin": "clk"
+    }
+   ]
+  },
+  "probe#3": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "probe",
+     "name": "rst_n",
+     "object_kind": "port",
+     "pin": "rst_n"
+    }
+   ]
+  },
+  "probe#4": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "probe",
+     "name": "uart_rx_i",
+     "object_kind": "port",
+     "pin": "uart_rx_i"
+    }
+   ]
+  },
+  "probe#5": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "probe",
+     "name": "u_cnt_a",
+     "object_kind": "cell",
+     "pin": "cnt"
+    }
+   ]
+  },
+  "probe#6": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 1,
+     "module": "probe",
+     "name": "u_cnt_a",
+     "object_kind": "cell",
+     "pin": "cnt"
+    }
+   ]
+  },
+  "probe#7": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 2,
+     "module": "probe",
+     "name": "u_cnt_a",
+     "object_kind": "cell",
+     "pin": "cnt"
+    }
+   ]
+  },
+  "probe#8": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 3,
+     "module": "probe",
+     "name": "u_cnt_a",
+     "object_kind": "cell",
+     "pin": "cnt"
+    }
+   ]
+  },
+  "probe#9": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "probe",
+     "name": "$ternary$Lab_Bear2/samples/probe/probe.v:29$6",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  }
+ },
+ "bits_auto_skipped": false,
+ "diagnostics": [],
+ "emit_bits": true,
+ "entries": [
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 414,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "ModuleHeader",
+   "prov": "module_src",
+   "start": 130,
+   "subject": {
+    "hdlname": "counter",
+    "kind": "module",
+    "lsb": 0,
+    "module": "$paramod\\counter\\W=s32'00000000000000000000000000000100",
+    "msb": 0,
+    "name": "$paramod\\counter\\W=s32'00000000000000000000000000000100"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 395,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 385,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "$paramod\\counter\\W=s32'00000000000000000000000000000100",
+    "msb": 0,
+    "name": "$add$Lab_Bear2/samples/probe/probe.v:10$11_Y"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 185,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 182,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "$paramod\\counter\\W=s32'00000000000000000000000000000100",
+    "msb": 0,
+    "name": "clk"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 257,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 254,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "$paramod\\counter\\W=s32'00000000000000000000000000000100",
+    "msb": 0,
+    "name": "cnt"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 228,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 226,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "$paramod\\counter\\W=s32'00000000000000000000000000000100",
+    "msb": 0,
+    "name": "en"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 208,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 203,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "$paramod\\counter\\W=s32'00000000000000000000000000000100",
+    "msb": 0,
+    "name": "rst_n"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 185,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "PortDecl",
+   "prov": "port_wire_src",
+   "start": 182,
+   "subject": {
+    "hdlname": "",
+    "kind": "port",
+    "lsb": 0,
+    "module": "$paramod\\counter\\W=s32'00000000000000000000000000000100",
+    "msb": 0,
+    "name": "clk"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 257,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "PortDecl",
+   "prov": "port_wire_src",
+   "start": 254,
+   "subject": {
+    "hdlname": "",
+    "kind": "port",
+    "lsb": 0,
+    "module": "$paramod\\counter\\W=s32'00000000000000000000000000000100",
+    "msb": 0,
+    "name": "cnt"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 228,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "PortDecl",
+   "prov": "port_wire_src",
+   "start": 226,
+   "subject": {
+    "hdlname": "",
+    "kind": "port",
+    "lsb": 0,
+    "module": "$paramod\\counter\\W=s32'00000000000000000000000000000100",
+    "msb": 0,
+    "name": "en"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 208,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "PortDecl",
+   "prov": "port_wire_src",
+   "start": 203,
+   "subject": {
+    "hdlname": "",
+    "kind": "port",
+    "lsb": 0,
+    "module": "$paramod\\counter\\W=s32'00000000000000000000000000000100",
+    "msb": 0,
+    "name": "rst_n"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 395,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 385,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "$paramod\\counter\\W=s32'00000000000000000000000000000100",
+    "msb": 0,
+    "name": "$add$Lab_Bear2/samples/probe/probe.v:10$11"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": true,
+   "end": 404,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "AlwaysBlock",
+   "prov": "cell_src",
+   "start": 265,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "$paramod\\counter\\W=s32'00000000000000000000000000000100",
+    "msb": 0,
+    "name": "$auto$ff.cc:266:slice$24"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 1108,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "ModuleHeader",
+   "prov": "module_src",
+   "start": 416,
+   "subject": {
+    "hdlname": "",
+    "kind": "module",
+    "lsb": 0,
+    "module": "probe",
+    "msb": 0,
+    "name": "probe"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 450,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 447,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "probe",
+    "msb": 0,
+    "name": "clk"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 551,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 546,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "probe",
+    "msb": 0,
+    "name": "cnt_a"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 558,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 553,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "probe",
+    "msb": 0,
+    "name": "cnt_b"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 581,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 575,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "probe",
+    "msb": 0,
+    "name": "done_a"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 589,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 583,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "probe",
+    "msb": 0,
+    "name": "done_b"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 527,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 524,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "probe",
+    "msb": 0,
+    "name": "led"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 921,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 915,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "probe",
+    "msb": 0,
+    "name": "r_done"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 473,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 468,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "probe",
+    "msb": 0,
+    "name": "rst_n"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 609,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 606,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "probe",
+    "msb": 0,
+    "name": "sel"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 500,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 491,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "probe",
+    "msb": 0,
+    "name": "uart_rx_i"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 450,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "PortDecl",
+   "prov": "port_wire_src",
+   "start": 447,
+   "subject": {
+    "hdlname": "",
+    "kind": "port",
+    "lsb": 0,
+    "module": "probe",
+    "msb": 0,
+    "name": "clk"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 527,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "PortDecl",
+   "prov": "port_wire_src",
+   "start": 524,
+   "subject": {
+    "hdlname": "",
+    "kind": "port",
+    "lsb": 0,
+    "module": "probe",
+    "msb": 0,
+    "name": "led"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 473,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "PortDecl",
+   "prov": "port_wire_src",
+   "start": 468,
+   "subject": {
+    "hdlname": "",
+    "kind": "port",
+    "lsb": 0,
+    "module": "probe",
+    "msb": 0,
+    "name": "rst_n"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 500,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "PortDecl",
+   "prov": "port_wire_src",
+   "start": 491,
+   "subject": {
+    "hdlname": "",
+    "kind": "port",
+    "lsb": 0,
+    "module": "probe",
+    "msb": 0,
+    "name": "uart_rx_i"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 817,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 804,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "probe",
+    "msb": 0,
+    "name": "$eq$Lab_Bear2/samples/probe/probe.v:27$4"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 854,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 841,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "probe",
+    "msb": 0,
+    "name": "$eq$Lab_Bear2/samples/probe/probe.v:28$5"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": true,
+   "end": 1053,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "AlwaysBlock",
+   "prov": "cell_src",
+   "start": 927,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "probe",
+    "msb": 0,
+    "name": "$procdff$18"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 904,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 877,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "probe",
+    "msb": 0,
+    "name": "$ternary$Lab_Bear2/samples/probe/probe.v:29$6"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 695,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "Instance",
+   "prov": "cell_src",
+   "start": 633,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "probe",
+    "msb": 0,
+    "name": "u_cnt_a"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 780,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "kind": "Instance",
+   "prov": "cell_src",
+   "start": 718,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "probe",
+    "msb": 0,
+    "name": "u_cnt_b"
+   }
+  }
+ ],
+ "lines": [
+  0,
+  130,
+  166,
+  187,
+  210,
+  230,
+  258,
+  261,
+  310,
+  353,
+  397,
+  405,
+  415,
+  416,
+  431,
+  452,
+  475,
+  502,
+  528,
+  531,
+  560,
+  591,
+  611,
+  612,
+  697,
+  782,
+  783,
+  820,
+  857,
+  906,
+  907,
+  923,
+  972,
+  1008,
+  1046,
+  1054,
+  1055,
+  1099,
+  1110
+ ],
+ "mapping_id": "2d7c2849af4cb7018f5269e88f60762f20582b5eaf01f3302c67b53e2b0ba309",
+ "module_info": {
+  "$paramod\\counter\\W=s32'00000000000000000000000000000100": {
+   "ambiguous": true,
+   "hdlname": "counter",
+   "paths": [
+    "probe/u_cnt_a",
+    "probe/u_cnt_b"
+   ],
+   "truncated": false
+  },
+  "probe": {
+   "ambiguous": false,
+   "hdlname": "",
+   "paths": [
+    "probe"
+   ],
+   "truncated": false
+  }
+ },
+ "netlist_sha256": "2e96f8caf307efda4c55c0b7715f67f93be31aa09c675d10d8feea290d3c0016",
+ "nets": {
+  "$paramod\\counter\\W=s32'00000000000000000000000000000100#$add$Lab_Bear2/samples/probe/probe.v:10$11_Y": [
+   "$paramod\\counter\\W=s32'00000000000000000000000000000100#9",
+   "$paramod\\counter\\W=s32'00000000000000000000000000000100#10",
+   "$paramod\\counter\\W=s32'00000000000000000000000000000100#11",
+   "$paramod\\counter\\W=s32'00000000000000000000000000000100#12"
+  ],
+  "$paramod\\counter\\W=s32'00000000000000000000000000000100#clk": [
+   "$paramod\\counter\\W=s32'00000000000000000000000000000100#2"
+  ],
+  "$paramod\\counter\\W=s32'00000000000000000000000000000100#cnt": [
+   "$paramod\\counter\\W=s32'00000000000000000000000000000100#5",
+   "$paramod\\counter\\W=s32'00000000000000000000000000000100#6",
+   "$paramod\\counter\\W=s32'00000000000000000000000000000100#7",
+   "$paramod\\counter\\W=s32'00000000000000000000000000000100#8"
+  ],
+  "$paramod\\counter\\W=s32'00000000000000000000000000000100#en": [
+   "$paramod\\counter\\W=s32'00000000000000000000000000000100#4"
+  ],
+  "$paramod\\counter\\W=s32'00000000000000000000000000000100#rst_n": [
+   "$paramod\\counter\\W=s32'00000000000000000000000000000100#3"
+  ],
+  "probe#clk": [
+   "probe#2"
+  ],
+  "probe#cnt_a": [
+   "probe#5",
+   "probe#6",
+   "probe#7",
+   "probe#8"
+  ],
+  "probe#cnt_b": [
+   "probe#12",
+   "probe#13",
+   "probe#14",
+   "probe#15"
+  ],
+  "probe#done_a": [
+   "probe#11"
+  ],
+  "probe#done_b": [
+   "probe#16"
+  ],
+  "probe#led": [
+   "probe#5",
+   "probe#6",
+   "probe#7",
+   "probe#8",
+   "probe#9",
+   "probe#10"
+  ],
+  "probe#r_done": [
+   "probe#10"
+  ],
+  "probe#rst_n": [
+   "probe#3"
+  ],
+  "probe#sel": [
+   "probe#9"
+  ],
+  "probe#uart_rx_i": [
+   "probe#4"
+  ]
+ },
+ "schema": "sigflow.sourcemap/3",
+ "source": {
+  "bom": 0,
+  "bytes": 1110,
+  "lines": 39,
+  "norm": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+  "path": "Lab_Bear2/samples/probe/probe.v",
+  "sha256": "298215e45d2b62d97a22359908bc04fbf83663a73edb7f430dc0157f7c451cdf"
+ },
+ "sources": [
+  {
+   "bom": 0,
+   "bytes": 1110,
+   "lines": 39,
+   "norm": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/probe/probe.v",
+   "path": "Lab_Bear2/samples/probe/probe.v",
+   "sha256": "298215e45d2b62d97a22359908bc04fbf83663a73edb7f430dc0157f7c451cdf"
+  }
+ ],
+ "stage": "rtl",
+ "stats": {
+  "ambiguous": 0,
+  "bad_format": 0,
+  "bits": 28,
+  "cells": 8,
+  "coarse": 2,
+  "const_bits": 2,
+  "entries": 33,
+  "generated": 0,
+  "modules": 2,
+  "multi_driver_bits": 0,
+  "nets": 15,
+  "no_src": 0,
+  "out_of_bounds": 0,
+  "path_mismatch": 0,
+  "ports": 8,
+  "sentinel": 0,
+  "undriven_bits": 0,
+  "with_src": 33
+ }
+}

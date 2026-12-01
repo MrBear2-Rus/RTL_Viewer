@@ -1,0 +1,6 @@
+read_verilog "E:/EDA_Race/Cangku/new/SigFlow_FPGA_Cmake/Lab_Bear2/RTL_Viewer_Bear2/tools/rtl-sync/tests/fixtures/mf_leaf.v"
+read_verilog "E:/EDA_Race/Cangku/new/SigFlow_FPGA_Cmake/Lab_Bear2/RTL_Viewer_Bear2/tools/rtl-sync/tests/fixtures/mf_top.v"
+hierarchy -auto-top
+proc
+opt
+write_json "E:/EDA_Race/Cangku/new/SigFlow_FPGA_Cmake/Lab_Bear2/RTL_Viewer_Bear2/tools/rtl-sync/tests/out/multifile.json"

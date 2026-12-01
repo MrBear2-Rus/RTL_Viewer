@@ -1,0 +1,21 @@
+{
+    "note":  "Revision ids are the SHA-256 of the stored documents. A revision is a manifest over per-layer blobs; inline forms (revision/1, /2) stay readable. The synthesis layer carries a manifest over the graph\u0027s blocks and is tagged sigflow.ir/synthesis/2. The edit layer no longer records inverse.restore_hash (a field nothing read, whose computation cost 58 ms per edit); the field is written empty so both sides still read, and only edit revisions moved. The reopen id equals the fresh id because a reopen that would publish the parent\u0027s layers records no revision.",
+    "fixtures":  {
+                     "medium-60":  {
+                                       "config":  "docs/graph-engine-performance/data/fixture-medium-60/project.json",
+                                       "fresh_revision_id":  "f3426a8d40eed3d054fbe7e608207db376fda63f5f4929a668d46fe03540d91f"
+                                   },
+                     "picorv32":  {
+                                      "config":  "docs/graph-engine-performance/data/fixture-picorv32/project.json",
+                                      "fresh_revision_id":  "6aa26fa70fba808da37d604c30ab1f78dac468602d485eae417e1c78399ce4ef",
+                                      "reopen_revision_id":  "6aa26fa70fba808da37d604c30ab1f78dac468602d485eae417e1c78399ce4ef",
+                                      "edit":  {
+                                                   "kind":  "set_port",
+                                                   "module":  "70224efb-7315-5802-97ae-c9327e6f8581",
+                                                   "name":  "mem_addr",
+                                                   "width":  "31"
+                                               },
+                                      "edit_revision_id":  "4b9d7f0474fd6ab41fc5bbb9ae1a9a99f8f2c86a520f7241e2cc229c3da116c2"
+                                  }
+                 }
+}

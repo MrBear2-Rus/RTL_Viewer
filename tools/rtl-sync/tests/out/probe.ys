@@ -1,0 +1,5 @@
+read_verilog "Lab_Bear2/samples/probe/probe.v"
+hierarchy -top probe
+proc
+opt
+write_json "E:/EDA_Race/Cangku/new/SigFlow_FPGA_Cmake/Lab_Bear2/RTL_Viewer_Bear2/tools/rtl-sync/tests/out/probe.json"

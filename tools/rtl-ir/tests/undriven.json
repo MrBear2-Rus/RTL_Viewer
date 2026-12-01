@@ -1,0 +1,16 @@
+{
+  "modules": {
+    "m": {
+      "ports": {
+        "y": {
+          "direction": "output",
+          "bits": [
+            2
+          ]
+        }
+      },
+      "cells": {},
+      "netnames": {}
+    }
+  }
+}

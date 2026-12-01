@@ -1,0 +1,503 @@
+{
+ "bits": {
+  "m#2": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "m",
+     "name": "a",
+     "object_kind": "port",
+     "pin": "a"
+    }
+   ]
+  },
+  "m#3": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "m",
+     "name": "b",
+     "object_kind": "port",
+     "pin": "b"
+    }
+   ]
+  },
+  "m#4": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "m",
+     "name": "sel",
+     "object_kind": "port",
+     "pin": "sel"
+    }
+   ]
+  },
+  "m#5": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "m",
+     "name": "$procmux$9",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "m#6": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "m",
+     "name": "$procmux$6",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "m#7": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "m",
+     "name": "$and$E:/EDA_Race/Cangku/new/SigFlow_FPGA_Cmake/Lab_Bear2/RTL_Viewer_Bear2/tools/rtl-sync/tests/fixtures/multi.v:8$3",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "m#8": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "m",
+     "name": "$or$E:/EDA_Race/Cangku/new/SigFlow_FPGA_Cmake/Lab_Bear2/RTL_Viewer_Bear2/tools/rtl-sync/tests/fixtures/multi.v:9$4",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  }
+ },
+ "bits_auto_skipped": false,
+ "diagnostics": [
+  {
+   "detail": "0.0-0.0",
+   "object": "cell $procmux$6",
+   "reason": "sentinel",
+   "subject": "m|cell|$procmux$6"
+  }
+ ],
+ "emit_bits": true,
+ "entries": [
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 228,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multi.v",
+   "kind": "ModuleHeader",
+   "prov": "module_src",
+   "start": 0,
+   "subject": {
+    "hdlname": "",
+    "kind": "module",
+    "lsb": 0,
+    "module": "m",
+    "msb": 0,
+    "name": "m"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 173,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multi.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 168,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "m",
+    "msb": 0,
+    "name": "$and$E:/EDA_Race/Cangku/new/SigFlow_FPGA_Cmake/Lab_Bear2/RTL_Viewer_Bear2/tools/rtl-sync/tests/fixtures/multi.v:8$3_Y"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 199,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multi.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 194,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "m",
+    "msb": 0,
+    "name": "$or$E:/EDA_Race/Cangku/new/SigFlow_FPGA_Cmake/Lab_Bear2/RTL_Viewer_Bear2/tools/rtl-sync/tests/fixtures/multi.v:9$4_Y"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 16,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multi.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 15,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "m",
+    "msb": 0,
+    "name": "a"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 19,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multi.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 18,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "m",
+    "msb": 0,
+    "name": "b"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 24,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multi.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 21,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "m",
+    "msb": 0,
+    "name": "sel"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 38,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multi.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 37,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "m",
+    "msb": 0,
+    "name": "y"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 52,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multi.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 51,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "m",
+    "msb": 0,
+    "name": "z"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 16,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multi.v",
+   "kind": "PortDecl",
+   "prov": "port_wire_src",
+   "start": 15,
+   "subject": {
+    "hdlname": "",
+    "kind": "port",
+    "lsb": 0,
+    "module": "m",
+    "msb": 0,
+    "name": "a"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 19,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multi.v",
+   "kind": "PortDecl",
+   "prov": "port_wire_src",
+   "start": 18,
+   "subject": {
+    "hdlname": "",
+    "kind": "port",
+    "lsb": 0,
+    "module": "m",
+    "msb": 0,
+    "name": "b"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 24,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multi.v",
+   "kind": "PortDecl",
+   "prov": "port_wire_src",
+   "start": 21,
+   "subject": {
+    "hdlname": "",
+    "kind": "port",
+    "lsb": 0,
+    "module": "m",
+    "msb": 0,
+    "name": "sel"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 38,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multi.v",
+   "kind": "PortDecl",
+   "prov": "port_wire_src",
+   "start": 37,
+   "subject": {
+    "hdlname": "",
+    "kind": "port",
+    "lsb": 0,
+    "module": "m",
+    "msb": 0,
+    "name": "y"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 52,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multi.v",
+   "kind": "PortDecl",
+   "prov": "port_wire_src",
+   "start": 51,
+   "subject": {
+    "hdlname": "",
+    "kind": "port",
+    "lsb": 0,
+    "module": "m",
+    "msb": 0,
+    "name": "z"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 173,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multi.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 168,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "m",
+    "msb": 0,
+    "name": "$and$E:/EDA_Race/Cangku/new/SigFlow_FPGA_Cmake/Lab_Bear2/RTL_Viewer_Bear2/tools/rtl-sync/tests/fixtures/multi.v:8$3"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 199,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multi.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 194,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "m",
+    "msb": 0,
+    "name": "$or$E:/EDA_Race/Cangku/new/SigFlow_FPGA_Cmake/Lab_Bear2/RTL_Viewer_Bear2/tools/rtl-sync/tests/fixtures/multi.v:9$4"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 212,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multi.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 141,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "m",
+    "msb": 0,
+    "name": "$procmux$6"
+   }
+  },
+  {
+   "ambiguous": true,
+   "coarse": false,
+   "end": 84,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multi.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 81,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "m",
+    "msb": 0,
+    "name": "$procmux$9"
+   }
+  },
+  {
+   "ambiguous": true,
+   "coarse": false,
+   "end": 112,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multi.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 77,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "m",
+    "msb": 0,
+    "name": "$procmux$9"
+   }
+  }
+ ],
+ "lines": [
+  0,
+  55,
+  73,
+  93,
+  113,
+  119,
+  137,
+  152,
+  175,
+  201,
+  213,
+  219,
+  229
+ ],
+ "mapping_id": "51eddd17ebe71b41ded0cdf713047a79d413b1798f6233c27bc493bbb5ca6655",
+ "module_info": {
+  "m": {
+   "ambiguous": false,
+   "hdlname": "",
+   "paths": [
+    "m"
+   ],
+   "truncated": false
+  }
+ },
+ "netlist_sha256": "86cfbe808c95c7c7be25a6e0a97b99ecbdda496a9cab9bca37fa23ab3dba8e36",
+ "nets": {
+  "m#$and$E:/EDA_Race/Cangku/new/SigFlow_FPGA_Cmake/Lab_Bear2/RTL_Viewer_Bear2/tools/rtl-sync/tests/fixtures/multi.v:8$3_Y": [
+   "m#7"
+  ],
+  "m#$or$E:/EDA_Race/Cangku/new/SigFlow_FPGA_Cmake/Lab_Bear2/RTL_Viewer_Bear2/tools/rtl-sync/tests/fixtures/multi.v:9$4_Y": [
+   "m#8"
+  ],
+  "m#a": [
+   "m#2"
+  ],
+  "m#b": [
+   "m#3"
+  ],
+  "m#sel": [
+   "m#4"
+  ],
+  "m#y": [
+   "m#5"
+  ],
+  "m#z": [
+   "m#6"
+  ]
+ },
+ "schema": "sigflow.sourcemap/3",
+ "source": {
+  "bom": 0,
+  "bytes": 229,
+  "lines": 13,
+  "norm": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multi.v",
+  "path": "E:/EDA_Race/Cangku/new/SigFlow_FPGA_Cmake/Lab_Bear2/RTL_Viewer_Bear2/tools/rtl-sync/tests/fixtures/multi.v",
+  "sha256": "f66a5652d049ec92caf66311217641ee41b84d896b75b6d63b31ef8b95633b84"
+ },
+ "sources": [
+  {
+   "bom": 0,
+   "bytes": 229,
+   "lines": 13,
+   "norm": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multi.v",
+   "path": "E:/EDA_Race/Cangku/new/SigFlow_FPGA_Cmake/Lab_Bear2/RTL_Viewer_Bear2/tools/rtl-sync/tests/fixtures/multi.v",
+   "sha256": "f66a5652d049ec92caf66311217641ee41b84d896b75b6d63b31ef8b95633b84"
+  }
+ ],
+ "stage": "rtl",
+ "stats": {
+  "ambiguous": 1,
+  "bad_format": 0,
+  "bits": 7,
+  "cells": 4,
+  "coarse": 0,
+  "const_bits": 0,
+  "entries": 18,
+  "generated": 0,
+  "modules": 1,
+  "multi_driver_bits": 0,
+  "nets": 7,
+  "no_src": 0,
+  "out_of_bounds": 0,
+  "path_mismatch": 0,
+  "ports": 5,
+  "sentinel": 1,
+  "undriven_bits": 0,
+  "with_src": 17
+ }
+}

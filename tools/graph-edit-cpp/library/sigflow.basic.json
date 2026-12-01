@@ -1,0 +1,207 @@
+{
+  "schema": "sigflow.ir/component-library/1",
+  "library_id": "sigflow.basic",
+  "library_version": "1.2.0",
+  "definitions": [
+    {
+      "schema": "sigflow.ir/component-definition/1",
+      "name": "and2",
+      "version": "1.2.0",
+      "capabilities": ["semantics", "emission", "proof"],
+      "emit_function": "verilog-structural",
+      "proof_checker": "table-vs-emitted",
+      "parameters": [],
+      "ports": [
+        {"name": "a", "direction": "input", "role": "data", "required": true,
+         "type": {"class": "bit_vector", "width": 1, "signed": false, "four_state": true}},
+        {"name": "b", "direction": "input", "role": "data", "required": true,
+         "type": {"class": "bit_vector", "width": 1, "signed": false, "four_state": true}},
+        {"name": "y", "direction": "output", "role": "data", "required": true,
+         "type": {"class": "bit_vector", "width": 1, "signed": false, "four_state": true}}
+      ],
+      "dependencies": [],
+      "symbol": {"shape": "and", "view_box": "0 0 40 30",
+                 "pins": [{"port": "a", "side": "left", "offset": 0.0},
+                          {"port": "b", "side": "left", "offset": 1.0},
+                          {"port": "y", "side": "right", "offset": 0.5}]}
+    },
+    {
+      "schema": "sigflow.ir/component-definition/1",
+      "name": "xor2",
+      "version": "1.2.0",
+      "capabilities": ["semantics", "emission", "proof"],
+      "emit_function": "verilog-structural",
+      "proof_checker": "table-vs-emitted",
+      "parameters": [],
+      "ports": [
+        {"name": "a", "direction": "input", "role": "data", "required": true,
+         "type": {"class": "bit_vector", "width": 1, "signed": false, "four_state": true}},
+        {"name": "b", "direction": "input", "role": "data", "required": true,
+         "type": {"class": "bit_vector", "width": 1, "signed": false, "four_state": true}},
+        {"name": "y", "direction": "output", "role": "data", "required": true,
+         "type": {"class": "bit_vector", "width": 1, "signed": false, "four_state": true}}
+      ],
+      "dependencies": [],
+      "symbol": {"shape": "xor", "view_box": "0 0 40 30",
+                 "pins": [{"port": "a", "side": "left", "offset": 0.0},
+                          {"port": "b", "side": "left", "offset": 1.0},
+                          {"port": "y", "side": "right", "offset": 0.5}]}
+    },
+    {
+      "schema": "sigflow.ir/component-definition/1",
+      "name": "half_adder",
+      "version": "1.2.0",
+      "capabilities": ["semantics", "emission", "proof"],
+      "emit_function": "verilog-structural",
+      "proof_checker": "table-vs-emitted",
+      "parameters": [],
+      "ports": [
+        {"name": "a", "direction": "input", "role": "data", "required": true,
+         "type": {"class": "bit_vector", "width": 1, "signed": false, "four_state": true}},
+        {"name": "b", "direction": "input", "role": "data", "required": true,
+         "type": {"class": "bit_vector", "width": 1, "signed": false, "four_state": true}},
+        {"name": "sum", "direction": "output", "role": "data", "required": true,
+         "type": {"class": "bit_vector", "width": 1, "signed": false, "four_state": true}},
+        {"name": "carry", "direction": "output", "role": "data", "required": true,
+         "type": {"class": "bit_vector", "width": 1, "signed": false, "four_state": true}}
+      ],
+      "depends_on": ["and2", "xor2"],
+      "dependencies": [],
+      "symbol": {"shape": "rectangle", "view_box": "0 0 60 40",
+                 "pins": [{"port": "a", "side": "left", "offset": 0.0},
+                          {"port": "b", "side": "left", "offset": 1.0},
+                          {"port": "sum", "side": "right", "offset": 0.0},
+                          {"port": "carry", "side": "right", "offset": 1.0}]}
+    },
+    {
+      "schema": "sigflow.ir/component-definition/1",
+      "name": "mux2",
+      "version": "1.2.0",
+      "capabilities": ["semantics", "emission", "proof"],
+      "emit_function": "verilog-structural",
+      "proof_checker": "table-vs-emitted",
+      "parameters": [],
+      "ports": [
+        {"name": "sel", "direction": "input", "role": "data", "required": true,
+         "type": {"class": "bit_vector", "width": 1, "signed": false, "four_state": true}},
+        {"name": "d0", "direction": "input", "role": "data", "required": true,
+         "type": {"class": "bit_vector", "width": 1, "signed": false, "four_state": true}},
+        {"name": "d1", "direction": "input", "role": "data", "required": true,
+         "type": {"class": "bit_vector", "width": 1, "signed": false, "four_state": true}},
+        {"name": "y", "direction": "output", "role": "data", "required": true,
+         "type": {"class": "bit_vector", "width": 1, "signed": false, "four_state": true}}
+      ],
+      "dependencies": [],
+      "symbol": {"shape": "rectangle", "view_box": "0 0 50 40",
+                 "pins": [{"port": "sel", "side": "bottom", "offset": 0.0},
+                          {"port": "d0", "side": "left", "offset": 0.0},
+                          {"port": "d1", "side": "left", "offset": 1.0},
+                          {"port": "y", "side": "right", "offset": 0.5}]}
+    },
+    {
+      "schema": "sigflow.ir/component-definition/1",
+      "name": "bus_and",
+      "version": "1.2.0",
+      "capabilities": ["semantics", "emission"],
+      "emit_function": "verilog-structural",
+      "parameters": [
+        {"name": "W", "required": false, "default_value": "8",
+         "type": {"class": "bit_vector", "width": 32, "signed": false, "four_state": true}}
+      ],
+      "ports": [
+        {"name": "a", "direction": "input", "role": "data", "required": true, "width_param": "W",
+         "type": {"class": "bit_vector", "width": 1, "signed": false, "four_state": true}},
+        {"name": "b", "direction": "input", "role": "data", "required": true, "width_param": "W",
+         "type": {"class": "bit_vector", "width": 1, "signed": false, "four_state": true}},
+        {"name": "y", "direction": "output", "role": "data", "required": true, "width_param": "W",
+         "type": {"class": "bit_vector", "width": 1, "signed": false, "four_state": true}}
+      ],
+      "dependencies": [],
+      "symbol": {"shape": "rectangle", "view_box": "0 0 60 30",
+                 "pins": [{"port": "a", "side": "left", "offset": 0.0},
+                          {"port": "b", "side": "left", "offset": 1.0},
+                          {"port": "y", "side": "right", "offset": 0.5}]}
+    },
+    {
+      "schema": "sigflow.ir/component-definition/1",
+      "name": "dff8",
+      "version": "1.2.0",
+      "capabilities": ["semantics", "emission"],
+      "emit_function": "verilog-structural",
+      "parameters": [],
+      "ports": [
+        {"name": "clk", "direction": "input", "role": "clock", "required": true,
+         "type": {"class": "bit_vector", "width": 1, "signed": false, "four_state": true}},
+        {"name": "rst_n", "direction": "input", "role": "reset", "required": true,
+         "type": {"class": "bit_vector", "width": 1, "signed": false, "four_state": true}},
+        {"name": "d", "direction": "input", "role": "data", "required": true,
+         "type": {"class": "bit_vector", "width": 8, "signed": false, "four_state": true}},
+        {"name": "q", "direction": "output", "role": "data", "required": true,
+         "type": {"class": "bit_vector", "width": 8, "signed": false, "four_state": true}}
+      ],
+      "dependencies": [],
+      "symbol": {"shape": "rectangle", "view_box": "0 0 60 60",
+                 "pins": [{"port": "clk", "side": "left", "offset": 0.0},
+                          {"port": "rst_n", "side": "left", "offset": 1.0},
+                          {"port": "d", "side": "left", "offset": 2.0},
+                          {"port": "q", "side": "right", "offset": 1.0}]}
+    }
+  ],
+  "behaviour": {
+    "and2": {
+      "expressions": {"y": "a & b"},
+      "table": ["00:0", "01:0", "10:0", "11:1"]
+    },
+    "xor2": {
+      "expressions": {"y": "a ^ b"},
+      "table": ["00:0", "01:1", "10:1", "11:0"]
+    },
+    "half_adder": {
+      "expressions": {"sum": "a ^ b", "carry": "a & b"},
+      "table": ["00:00", "01:10", "10:10", "11:01"]
+    },
+    "mux2": {
+      "expressions": {"y": "sel ? d1 : d0"},
+      "table": ["000:0", "001:0", "010:1", "011:1", "100:0", "101:1", "110:0", "111:1"]
+    },
+    "dff8": {
+      "body": "  reg [7:0] q_r;\n  always @(posedge clk or negedge rst_n)\n    if (!rst_n) q_r <= 8'h00;\n    else q_r <= d;\n  assign q = q_r;\n",
+      "table": []
+    },
+    "bus_and": {
+      "expressions": {"y": "a & b"},
+      "table": []
+    }
+  },
+  "fragments": [
+    {
+      "id": "frag-and2-body",
+      "definition_id": "",
+      "definition_name": "and2",
+      "content": "assign y = a & b;",
+      "provenance": {"kind": "authored", "source_reference": "sigflow.basic authoring 1.2.0"}
+    },
+    {
+      "id": "frag-half-adder-sum",
+      "definition_id": "",
+      "definition_name": "half_adder",
+      "content": "assign sum = a ^ b;",
+      "provenance": {"kind": "authored", "source_reference": "sigflow.basic authoring 1.2.0"}
+    },
+    {
+      "id": "frag-dff8-reset",
+      "definition_id": "",
+      "definition_name": "dff8",
+      "content": "if (!rst_n) q_r <= 8'h00;",
+      "provenance": {"kind": "authored", "source_reference": "sigflow.basic authoring 1.2.0"}
+    },
+    {
+      "id": "frag-half-adder-from-xor",
+      "definition_id": "",
+      "definition_name": "half_adder",
+      "content": "assign sum = a ^ b;",
+      "provenance": {"kind": "extracted", "source_component_name": "xor2",
+                     "source_reference": "xor2 body re-used for the sum output"}
+    }
+  ]
+}

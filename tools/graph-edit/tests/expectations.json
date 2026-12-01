@@ -1,0 +1,515 @@
+{
+  "schema": "sigflow.sgraph-expectations/1",
+  "note": "Frozen T0.4 expectations. Generated from a reviewed run, then checked by verify_t0.py; a deliberate change to the model or to a fixture must update this file in the same commit.",
+  "fixtures": {
+    "bit_slice": {
+      "top": "top",
+      "definitions": [
+        "add8",
+        "reg4",
+        "top"
+      ],
+      "definition_kinds": [
+        [
+          "add8",
+          "def"
+        ],
+        [
+          "reg4",
+          "def"
+        ],
+        [
+          "top",
+          "def"
+        ]
+      ],
+      "instances": [
+        [
+          "top",
+          "u_add",
+          "add8",
+          "instance"
+        ],
+        [
+          "top",
+          "u_hi",
+          "reg4",
+          "instance"
+        ],
+        [
+          "top",
+          "u_lo",
+          "reg4",
+          "instance"
+        ]
+      ],
+      "instances_of_same_def": [
+        "reg4"
+      ],
+      "invariant_codes": [],
+      "read_only": [],
+      "processes": [
+        "always"
+      ],
+      "expr_kinds": [
+        "binary",
+        "literal",
+        "part_select",
+        "read"
+      ],
+      "multi_load_nets": [
+        "a",
+        "b",
+        "clk",
+        "d_hi",
+        "d_lo"
+      ],
+      "source_unchanged": true
+    },
+    "blackbox_ip": {
+      "top": "top",
+      "definitions": [
+        "ip_core",
+        "top"
+      ],
+      "definition_kinds": [
+        [
+          "ip_core",
+          "blackbox"
+        ],
+        [
+          "top",
+          "def"
+        ]
+      ],
+      "instances": [
+        [
+          "top",
+          "u_ip",
+          "ip_core",
+          "instance"
+        ]
+      ],
+      "instances_of_same_def": [],
+      "invariant_codes": [],
+      "read_only": [
+        [
+          "u_ip",
+          "read-only IP (blackbox): the body is not part of the project"
+        ]
+      ],
+      "processes": [],
+      "expr_kinds": [
+        "read"
+      ],
+      "multi_load_nets": [],
+      "source_unchanged": true
+    },
+    "cross_module": {
+      "top": "top",
+      "definitions": [
+        "leaf",
+        "mid",
+        "top"
+      ],
+      "definition_kinds": [
+        [
+          "leaf",
+          "def"
+        ],
+        [
+          "mid",
+          "def"
+        ],
+        [
+          "top",
+          "def"
+        ]
+      ],
+      "instances": [
+        [
+          "mid",
+          "u_leaf0",
+          "leaf",
+          "instance"
+        ],
+        [
+          "mid",
+          "u_leaf1",
+          "leaf",
+          "instance"
+        ],
+        [
+          "top",
+          "u_mid",
+          "mid",
+          "instance"
+        ]
+      ],
+      "instances_of_same_def": [
+        "leaf"
+      ],
+      "invariant_codes": [],
+      "read_only": [],
+      "processes": [],
+      "expr_kinds": [
+        "binary",
+        "bit_select",
+        "literal",
+        "read"
+      ],
+      "multi_load_nets": [
+        "d"
+      ],
+      "source_unchanged": true
+    },
+    "dual_inst": {
+      "top": "top",
+      "definitions": [
+        "child",
+        "top"
+      ],
+      "definition_kinds": [
+        [
+          "child",
+          "def"
+        ],
+        [
+          "top",
+          "def"
+        ]
+      ],
+      "instances": [
+        [
+          "top",
+          "u_a",
+          "child",
+          "instance"
+        ],
+        [
+          "top",
+          "u_b",
+          "child",
+          "instance"
+        ]
+      ],
+      "instances_of_same_def": [
+        "child"
+      ],
+      "invariant_codes": [],
+      "read_only": [],
+      "processes": [],
+      "expr_kinds": [
+        "binary",
+        "literal",
+        "read"
+      ],
+      "multi_load_nets": [],
+      "source_unchanged": true
+    },
+    "fanout": {
+      "top": "top",
+      "definitions": [
+        "top"
+      ],
+      "definition_kinds": [
+        [
+          "top",
+          "def"
+        ]
+      ],
+      "instances": [],
+      "instances_of_same_def": [],
+      "invariant_codes": [],
+      "read_only": [],
+      "processes": [],
+      "expr_kinds": [
+        "binary",
+        "read"
+      ],
+      "multi_load_nets": [
+        "a",
+        "b",
+        "t",
+        "y",
+        "z"
+      ],
+      "source_unchanged": true
+    },
+    "macro_generate": {
+      "top": "m",
+      "definitions": [
+        "leaf",
+        "m"
+      ],
+      "definition_kinds": [
+        [
+          "leaf",
+          "def"
+        ],
+        [
+          "m",
+          "def"
+        ]
+      ],
+      "instances": [
+        [
+          "m",
+          "gen_leaf[0].u_leaf",
+          "leaf",
+          "instance"
+        ],
+        [
+          "m",
+          "gen_leaf[1].u_leaf",
+          "leaf",
+          "instance"
+        ]
+      ],
+      "instances_of_same_def": [
+        "leaf"
+      ],
+      "invariant_codes": [],
+      "read_only": [
+        [
+          "gen_leaf[0].u_leaf",
+          "several objects share this source span (generate/macro expansion); the copy cannot be told apart"
+        ],
+        [
+          "gen_leaf[1].u_leaf",
+          "several objects share this source span (generate/macro expansion); the copy cannot be told apart"
+        ]
+      ],
+      "processes": [
+        "generate"
+      ],
+      "expr_kinds": [
+        "read"
+      ],
+      "multi_load_nets": [
+        "d"
+      ],
+      "source_unchanged": true
+    },
+    "multi_driver": {
+      "top": "m",
+      "definitions": [
+        "buf1",
+        "m"
+      ],
+      "definition_kinds": [
+        [
+          "buf1",
+          "def"
+        ],
+        [
+          "m",
+          "def"
+        ]
+      ],
+      "instances": [
+        [
+          "m",
+          "u_a",
+          "buf1",
+          "instance"
+        ],
+        [
+          "m",
+          "u_b",
+          "buf1",
+          "instance"
+        ]
+      ],
+      "instances_of_same_def": [
+        "buf1"
+      ],
+      "invariant_codes": [
+        "NET_MULTIDRIVER"
+      ],
+      "read_only": [],
+      "processes": [],
+      "expr_kinds": [
+        "read"
+      ],
+      "multi_load_nets": [],
+      "source_unchanged": true
+    },
+    "param_spec": {
+      "top": "top",
+      "definitions": [
+        "$paramod\\padd\\W=s32'00000000000000000000000000000100",
+        "$paramod\\padd\\W=s32'00000000000000000000000000001000",
+        "top"
+      ],
+      "definition_kinds": [
+        [
+          "$paramod\\padd\\W=s32'00000000000000000000000000000100",
+          "specialization"
+        ],
+        [
+          "$paramod\\padd\\W=s32'00000000000000000000000000001000",
+          "specialization"
+        ],
+        [
+          "top",
+          "def"
+        ]
+      ],
+      "instances": [
+        [
+          "top",
+          "u_small",
+          "$paramod\\padd\\W=s32'00000000000000000000000000000100",
+          "paramod"
+        ],
+        [
+          "top",
+          "u_wide",
+          "$paramod\\padd\\W=s32'00000000000000000000000000001000",
+          "paramod"
+        ]
+      ],
+      "instances_of_same_def": [],
+      "invariant_codes": [],
+      "read_only": [],
+      "processes": [],
+      "expr_kinds": [
+        "read"
+      ],
+      "multi_load_nets": [],
+      "source_unchanged": true
+    },
+    "shared_signal": {
+      "top": "m",
+      "definitions": [
+        "m"
+      ],
+      "definition_kinds": [
+        [
+          "m",
+          "def"
+        ]
+      ],
+      "instances": [],
+      "instances_of_same_def": [],
+      "invariant_codes": [],
+      "read_only": [],
+      "processes": [],
+      "expr_kinds": [
+        "binary",
+        "read"
+      ],
+      "multi_load_nets": [
+        "w",
+        "y",
+        "z"
+      ],
+      "source_unchanged": true
+    },
+    "two_inst": {
+      "top": "top",
+      "definitions": [
+        "add8",
+        "reg8",
+        "top"
+      ],
+      "definition_kinds": [
+        [
+          "add8",
+          "def"
+        ],
+        [
+          "reg8",
+          "def"
+        ],
+        [
+          "top",
+          "def"
+        ]
+      ],
+      "instances": [
+        [
+          "top",
+          "u_add",
+          "add8",
+          "instance"
+        ],
+        [
+          "top",
+          "u_reg",
+          "reg8",
+          "instance"
+        ]
+      ],
+      "instances_of_same_def": [],
+      "invariant_codes": [],
+      "read_only": [],
+      "processes": [
+        "always"
+      ],
+      "expr_kinds": [
+        "binary",
+        "read"
+      ],
+      "multi_load_nets": [
+        "a",
+        "d_w"
+      ],
+      "source_unchanged": true
+    },
+    "width_mismatch": {
+      "top": "m",
+      "definitions": [
+        "add8",
+        "m",
+        "reg4"
+      ],
+      "definition_kinds": [
+        [
+          "add8",
+          "def"
+        ],
+        [
+          "m",
+          "def"
+        ],
+        [
+          "reg4",
+          "def"
+        ]
+      ],
+      "instances": [
+        [
+          "m",
+          "u_add",
+          "add8",
+          "instance"
+        ],
+        [
+          "m",
+          "u_reg",
+          "reg4",
+          "instance"
+        ]
+      ],
+      "instances_of_same_def": [],
+      "invariant_codes": [],
+      "read_only": [],
+      "processes": [
+        "always"
+      ],
+      "expr_kinds": [
+        "binary",
+        "literal",
+        "part_select",
+        "read"
+      ],
+      "multi_load_nets": [
+        "a",
+        "d_w"
+      ],
+      "source_unchanged": true
+    }
+  }
+}

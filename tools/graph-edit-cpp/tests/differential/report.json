@@ -1,0 +1,3434 @@
+{
+  "schema": "sigflow.sgraph-cpp-differential/1",
+  "generated_by": "tools/graph-edit-cpp/tests/differential/diff_runner.py",
+  "fixtures": [
+    {
+      "fixture": "bit_slice",
+      "ok": true,
+      "diffs": [],
+      "operations": [
+        "connect",
+        "disconnect",
+        "delete_instance",
+        "add_module",
+        "delete_module",
+        "add_port",
+        "delete_port",
+        "replace_operator",
+        "rewire_use_site",
+        "split_definition",
+        "refuse:flatten",
+        "refuse:macro_body",
+        "refuse:generate_body",
+        "refuse:techmap_cell",
+        "refuse:memory_cell",
+        "refuse:move_layout",
+        "refuse:split_shared_branch",
+        "refuse:diff_bogus_operation"
+      ],
+      "notes": [
+        {
+          "code": "provenance-coverage",
+          "detail": "the C++ engine records fewer provenance relation kinds than the Python oracle: statement",
+          "reason": "M2 provenance parity is not reached; C++ claims only located source/instance/cell relations and never precise spans",
+          "python": [
+            "cell",
+            "instance",
+            "source",
+            "statement"
+          ],
+          "cpp": [
+            "cell",
+            "instance",
+            "source"
+          ],
+          "coverage": {
+            "source": {
+              "python_only": 9,
+              "cpp_only": 0,
+              "python_total": 24,
+              "cpp_total": 15
+            },
+            "statement": {
+              "python_only": 4,
+              "cpp_only": 0,
+              "python_total": 4,
+              "cpp_total": 0
+            }
+          }
+        },
+        {
+          "code": "port-reg-flag",
+          "detail": "the C++ engine reports is_reg=false for ports the Python oracle reads as registers: reg4.q",
+          "reason": "the C++ engine has no Verilog declaration scanner; port is_reg and declaration-precise port origins are not implemented in M2",
+          "python": [
+            "reg4.q"
+          ],
+          "cpp": []
+        }
+      ],
+      "python_open": {
+        "ok": true,
+        "error": ""
+      },
+      "cpp_open": {
+        "ok": true,
+        "error": ""
+      },
+      "applied": 9,
+      "operations_detail": [
+        {
+          "operation": "connect",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "disconnect",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_instance",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "replace_operator",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "rewire_use_site",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "split_definition",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "no instance, cell or port named '987eed0d-c43d-5e8a-9a83-24b30ee225cf' in this definition",
+          "cpp_error": "no instance, cell or port named '987eed0d-c43d-5e8a-9a83-24b30ee225cf' in this definition",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:flatten",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'flatten'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: flatten",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:macro_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'macro_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: macro_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:generate_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'generate_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: generate_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:techmap_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'techmap_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: techmap_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:memory_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'memory_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: memory_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:move_layout",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'move_layout'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: move_layout",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:split_shared_branch",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'split_shared_branch'",
+          "cpp_error": "cell does not exist",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:diff_bogus_operation",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'diff_bogus_operation'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: diff_bogus_operation",
+          "diffs": []
+        }
+      ],
+      "history": [
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "redo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "discard",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        }
+      ],
+      "reopen_diffs": []
+    },
+    {
+      "fixture": "blackbox_ip",
+      "ok": true,
+      "diffs": [],
+      "operations": [
+        "connect",
+        "disconnect",
+        "delete_instance",
+        "add_module",
+        "delete_module",
+        "add_port",
+        "delete_port",
+        "split_definition",
+        "refuse:flatten",
+        "refuse:macro_body",
+        "refuse:generate_body",
+        "refuse:techmap_cell",
+        "refuse:memory_cell",
+        "refuse:move_layout",
+        "refuse:split_shared_branch",
+        "refuse:diff_bogus_operation"
+      ],
+      "notes": [
+        {
+          "code": "provenance-coverage",
+          "detail": "the C++ engine records a different number of provenance objects per relation kind",
+          "reason": "M2 provenance parity is not reached; C++ claims only located source/instance/cell relations and never precise spans",
+          "python": [
+            "instance",
+            "source"
+          ],
+          "cpp": [
+            "instance",
+            "source"
+          ],
+          "coverage": {
+            "source": {
+              "python_only": 2,
+              "cpp_only": 0,
+              "python_total": 8,
+              "cpp_total": 6
+            }
+          }
+        }
+      ],
+      "python_open": {
+        "ok": true,
+        "error": ""
+      },
+      "cpp_open": {
+        "ok": true,
+        "error": ""
+      },
+      "applied": 7,
+      "operations_detail": [
+        {
+          "operation": "connect",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "disconnect",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_instance",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "split_definition",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "no instance, cell or port named 'c833ed52-de99-5f01-8c43-273073e26e4f' in this definition",
+          "cpp_error": "no instance, cell or port named 'c833ed52-de99-5f01-8c43-273073e26e4f' in this definition",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:flatten",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'flatten'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: flatten",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:macro_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'macro_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: macro_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:generate_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'generate_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: generate_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:techmap_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'techmap_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: techmap_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:memory_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'memory_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: memory_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:move_layout",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'move_layout'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: move_layout",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:split_shared_branch",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'split_shared_branch'",
+          "cpp_error": "cell does not exist",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:diff_bogus_operation",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'diff_bogus_operation'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: diff_bogus_operation",
+          "diffs": []
+        }
+      ],
+      "history": [
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "redo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "discard",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        }
+      ],
+      "reopen_diffs": []
+    },
+    {
+      "fixture": "cross_module",
+      "ok": true,
+      "diffs": [],
+      "operations": [
+        "connect",
+        "disconnect",
+        "delete_instance",
+        "add_module",
+        "delete_module",
+        "add_port",
+        "delete_port",
+        "replace_operator",
+        "rewire_use_site",
+        "split_definition",
+        "refuse:flatten",
+        "refuse:macro_body",
+        "refuse:generate_body",
+        "refuse:techmap_cell",
+        "refuse:memory_cell",
+        "refuse:move_layout",
+        "refuse:split_shared_branch",
+        "refuse:diff_bogus_operation"
+      ],
+      "notes": [
+        {
+          "code": "provenance-coverage",
+          "detail": "the C++ engine records fewer provenance relation kinds than the Python oracle: statement",
+          "reason": "M2 provenance parity is not reached; C++ claims only located source/instance/cell relations and never precise spans",
+          "python": [
+            "cell",
+            "instance",
+            "source",
+            "statement"
+          ],
+          "cpp": [
+            "cell",
+            "instance",
+            "source"
+          ],
+          "coverage": {
+            "source": {
+              "python_only": 8,
+              "cpp_only": 0,
+              "python_total": 21,
+              "cpp_total": 13
+            },
+            "statement": {
+              "python_only": 1,
+              "cpp_only": 0,
+              "python_total": 1,
+              "cpp_total": 0
+            }
+          }
+        }
+      ],
+      "python_open": {
+        "ok": true,
+        "error": ""
+      },
+      "cpp_open": {
+        "ok": true,
+        "error": ""
+      },
+      "applied": 8,
+      "operations_detail": [
+        {
+          "operation": "connect",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "disconnect",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_instance",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "replace_operator",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "rewire_use_site",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "signal 'i' is not in this definition",
+          "cpp_error": "source or destination signal does not exist in the definition",
+          "diffs": []
+        },
+        {
+          "operation": "split_definition",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "split_definition is limited to leaf modules without nested instances/cells",
+          "cpp_error": "split_definition supports only non-specialized leaf definitions",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:flatten",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'flatten'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: flatten",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:macro_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'macro_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: macro_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:generate_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'generate_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: generate_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:techmap_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'techmap_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: techmap_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:memory_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'memory_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: memory_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:move_layout",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'move_layout'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: move_layout",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:split_shared_branch",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'split_shared_branch'",
+          "cpp_error": "cell does not exist",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:diff_bogus_operation",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'diff_bogus_operation'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: diff_bogus_operation",
+          "diffs": []
+        }
+      ],
+      "history": [
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "redo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "discard",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        }
+      ],
+      "reopen_diffs": []
+    },
+    {
+      "fixture": "dual_inst",
+      "ok": true,
+      "diffs": [],
+      "operations": [
+        "connect",
+        "disconnect",
+        "delete_instance",
+        "add_module",
+        "delete_module",
+        "add_port",
+        "delete_port",
+        "replace_operator",
+        "rewire_use_site",
+        "refuse:flatten",
+        "refuse:macro_body",
+        "refuse:generate_body",
+        "refuse:techmap_cell",
+        "refuse:memory_cell",
+        "refuse:move_layout",
+        "refuse:split_shared_branch",
+        "refuse:diff_bogus_operation"
+      ],
+      "notes": [
+        {
+          "code": "provenance-coverage",
+          "detail": "the C++ engine records fewer provenance relation kinds than the Python oracle: statement",
+          "reason": "M2 provenance parity is not reached; C++ claims only located source/instance/cell relations and never precise spans",
+          "python": [
+            "cell",
+            "instance",
+            "source",
+            "statement"
+          ],
+          "cpp": [
+            "cell",
+            "instance",
+            "source"
+          ],
+          "coverage": {
+            "source": {
+              "python_only": 4,
+              "cpp_only": 0,
+              "python_total": 12,
+              "cpp_total": 8
+            },
+            "statement": {
+              "python_only": 1,
+              "cpp_only": 0,
+              "python_total": 1,
+              "cpp_total": 0
+            }
+          }
+        }
+      ],
+      "python_open": {
+        "ok": true,
+        "error": ""
+      },
+      "cpp_open": {
+        "ok": true,
+        "error": ""
+      },
+      "applied": 9,
+      "operations_detail": [
+        {
+          "operation": "connect",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "disconnect",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_instance",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "replace_operator",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "rewire_use_site",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:flatten",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'flatten'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: flatten",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:macro_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'macro_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: macro_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:generate_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'generate_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: generate_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:techmap_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'techmap_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: techmap_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:memory_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'memory_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: memory_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:move_layout",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'move_layout'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: move_layout",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:split_shared_branch",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'split_shared_branch'",
+          "cpp_error": "cell does not exist",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:diff_bogus_operation",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'diff_bogus_operation'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: diff_bogus_operation",
+          "diffs": []
+        }
+      ],
+      "history": [
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "redo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "discard",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        }
+      ],
+      "reopen_diffs": []
+    },
+    {
+      "fixture": "fanout",
+      "ok": true,
+      "diffs": [],
+      "operations": [
+        "add_module",
+        "delete_module",
+        "add_port",
+        "delete_port",
+        "replace_operator",
+        "rewire_use_site",
+        "refuse:flatten",
+        "refuse:macro_body",
+        "refuse:generate_body",
+        "refuse:techmap_cell",
+        "refuse:memory_cell",
+        "refuse:move_layout",
+        "refuse:split_shared_branch",
+        "refuse:diff_bogus_operation"
+      ],
+      "notes": [
+        {
+          "code": "provenance-coverage",
+          "detail": "the C++ engine records fewer provenance relation kinds than the Python oracle: statement",
+          "reason": "M2 provenance parity is not reached; C++ claims only located source/instance/cell relations and never precise spans",
+          "python": [
+            "cell",
+            "source",
+            "statement"
+          ],
+          "cpp": [
+            "cell",
+            "source"
+          ],
+          "coverage": {
+            "statement": {
+              "python_only": 4,
+              "cpp_only": 0,
+              "python_total": 4,
+              "cpp_total": 0
+            }
+          }
+        }
+      ],
+      "python_open": {
+        "ok": true,
+        "error": ""
+      },
+      "cpp_open": {
+        "ok": true,
+        "error": ""
+      },
+      "applied": 6,
+      "operations_detail": [
+        {
+          "operation": "add_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "replace_operator",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "rewire_use_site",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:flatten",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'flatten'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: flatten",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:macro_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'macro_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: macro_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:generate_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'generate_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: generate_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:techmap_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'techmap_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: techmap_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:memory_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'memory_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: memory_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:move_layout",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'move_layout'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: move_layout",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:split_shared_branch",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'split_shared_branch'",
+          "cpp_error": "cell does not exist",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:diff_bogus_operation",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'diff_bogus_operation'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: diff_bogus_operation",
+          "diffs": []
+        }
+      ],
+      "history": [
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "redo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "discard",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        }
+      ],
+      "reopen_diffs": []
+    },
+    {
+      "fixture": "macro_generate",
+      "ok": true,
+      "diffs": [],
+      "operations": [
+        "connect",
+        "disconnect",
+        "delete_instance",
+        "add_module",
+        "delete_module",
+        "add_port",
+        "delete_port",
+        "refuse:flatten",
+        "refuse:macro_body",
+        "refuse:generate_body",
+        "refuse:techmap_cell",
+        "refuse:memory_cell",
+        "refuse:move_layout",
+        "refuse:split_shared_branch",
+        "refuse:diff_bogus_operation"
+      ],
+      "notes": [
+        {
+          "code": "provenance-coverage",
+          "detail": "the C++ engine records fewer provenance relation kinds than the Python oracle: statement",
+          "reason": "M2 provenance parity is not reached; C++ claims only located source/instance/cell relations and never precise spans",
+          "python": [
+            "instance",
+            "source",
+            "statement"
+          ],
+          "cpp": [
+            "instance",
+            "source"
+          ],
+          "coverage": {
+            "statement": {
+              "python_only": 1,
+              "cpp_only": 0,
+              "python_total": 1,
+              "cpp_total": 0
+            }
+          }
+        }
+      ],
+      "python_open": {
+        "ok": true,
+        "error": ""
+      },
+      "cpp_open": {
+        "ok": true,
+        "error": ""
+      },
+      "operations_detail": [
+        {
+          "operation": "connect",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "gen_leaf[1].u_leaf.i is not a driving pin",
+          "cpp_error": "gen_leaf[1].u_leaf.i is not a driving pin",
+          "diffs": []
+        },
+        {
+          "operation": "disconnect",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_instance",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:flatten",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'flatten'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: flatten",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:macro_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'macro_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: macro_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:generate_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'generate_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: generate_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:techmap_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'techmap_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: techmap_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:memory_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'memory_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: memory_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:move_layout",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'move_layout'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: move_layout",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:split_shared_branch",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'split_shared_branch'",
+          "cpp_error": "cell does not exist",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:diff_bogus_operation",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'diff_bogus_operation'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: diff_bogus_operation",
+          "diffs": []
+        }
+      ],
+      "applied": 6,
+      "history": [
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "redo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "discard",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        }
+      ],
+      "reopen_diffs": []
+    },
+    {
+      "fixture": "multi_driver",
+      "ok": true,
+      "diffs": [],
+      "operations": [
+        "connect",
+        "disconnect",
+        "delete_instance",
+        "add_module",
+        "delete_module",
+        "add_port",
+        "delete_port",
+        "refuse:flatten",
+        "refuse:macro_body",
+        "refuse:generate_body",
+        "refuse:techmap_cell",
+        "refuse:memory_cell",
+        "refuse:move_layout",
+        "refuse:split_shared_branch",
+        "refuse:diff_bogus_operation"
+      ],
+      "notes": [
+        {
+          "code": "provenance-coverage",
+          "detail": "the C++ engine records fewer provenance relation kinds than the Python oracle: statement",
+          "reason": "M2 provenance parity is not reached; C++ claims only located source/instance/cell relations and never precise spans",
+          "python": [
+            "instance",
+            "source",
+            "statement"
+          ],
+          "cpp": [
+            "instance",
+            "source"
+          ],
+          "coverage": {
+            "source": {
+              "python_only": 4,
+              "cpp_only": 0,
+              "python_total": 11,
+              "cpp_total": 7
+            },
+            "statement": {
+              "python_only": 1,
+              "cpp_only": 0,
+              "python_total": 1,
+              "cpp_total": 0
+            }
+          }
+        }
+      ],
+      "python_open": {
+        "ok": true,
+        "error": ""
+      },
+      "cpp_open": {
+        "ok": true,
+        "error": ""
+      },
+      "applied": 7,
+      "operations_detail": [
+        {
+          "operation": "connect",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "disconnect",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_instance",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:flatten",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'flatten'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: flatten",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:macro_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'macro_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: macro_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:generate_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'generate_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: generate_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:techmap_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'techmap_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: techmap_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:memory_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'memory_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: memory_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:move_layout",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'move_layout'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: move_layout",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:split_shared_branch",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'split_shared_branch'",
+          "cpp_error": "cell does not exist",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:diff_bogus_operation",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'diff_bogus_operation'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: diff_bogus_operation",
+          "diffs": []
+        }
+      ],
+      "history": [
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "redo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "discard",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        }
+      ],
+      "reopen_diffs": []
+    },
+    {
+      "fixture": "param_spec",
+      "ok": true,
+      "diffs": [],
+      "operations": [
+        "connect",
+        "disconnect",
+        "delete_instance",
+        "add_module",
+        "delete_module",
+        "add_port",
+        "delete_port",
+        "set_param",
+        "replace_operator",
+        "rewire_use_site",
+        "split_definition",
+        "refuse:flatten",
+        "refuse:macro_body",
+        "refuse:generate_body",
+        "refuse:techmap_cell",
+        "refuse:memory_cell",
+        "refuse:move_layout",
+        "refuse:split_shared_branch",
+        "refuse:diff_bogus_operation"
+      ],
+      "notes": [
+        {
+          "code": "provenance-coverage",
+          "detail": "the C++ engine records a different number of provenance objects per relation kind",
+          "reason": "M2 provenance parity is not reached; C++ claims only located source/instance/cell relations and never precise spans",
+          "python": [
+            "cell",
+            "instance",
+            "source"
+          ],
+          "cpp": [
+            "cell",
+            "instance",
+            "source"
+          ],
+          "coverage": {
+            "source": {
+              "python_only": 6,
+              "cpp_only": 0,
+              "python_total": 21,
+              "cpp_total": 15
+            }
+          }
+        }
+      ],
+      "python_open": {
+        "ok": true,
+        "error": ""
+      },
+      "cpp_open": {
+        "ok": true,
+        "error": ""
+      },
+      "applied": 9,
+      "operations_detail": [
+        {
+          "operation": "connect",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "disconnect",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_instance",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "set_param",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "no instance, cell or port named 'f5f11571-2eb1-53f1-a02e-725ec01efa59' in this definition",
+          "cpp_error": "no instance, cell or port named 'f5f11571-2eb1-53f1-a02e-725ec01efa59' in this definition",
+          "diffs": []
+        },
+        {
+          "operation": "replace_operator",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "rewire_use_site",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "split_definition",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "no instance, cell or port named 'f5f11571-2eb1-53f1-a02e-725ec01efa59' in this definition",
+          "cpp_error": "no instance, cell or port named 'f5f11571-2eb1-53f1-a02e-725ec01efa59' in this definition",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:flatten",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'flatten'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: flatten",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:macro_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'macro_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: macro_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:generate_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'generate_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: generate_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:techmap_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'techmap_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: techmap_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:memory_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'memory_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: memory_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:move_layout",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'move_layout'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: move_layout",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:split_shared_branch",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'split_shared_branch'",
+          "cpp_error": "cell does not exist",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:diff_bogus_operation",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'diff_bogus_operation'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: diff_bogus_operation",
+          "diffs": []
+        }
+      ],
+      "history": [
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "redo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "discard",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        }
+      ],
+      "reopen_diffs": []
+    },
+    {
+      "fixture": "param_unused",
+      "ok": true,
+      "diffs": [],
+      "operations": [
+        "connect",
+        "disconnect",
+        "delete_instance",
+        "add_module",
+        "delete_module",
+        "add_port",
+        "delete_port",
+        "set_param",
+        "split_definition",
+        "refuse:flatten",
+        "refuse:macro_body",
+        "refuse:generate_body",
+        "refuse:techmap_cell",
+        "refuse:memory_cell",
+        "refuse:move_layout",
+        "refuse:split_shared_branch",
+        "refuse:diff_bogus_operation"
+      ],
+      "notes": [
+        {
+          "code": "provenance-coverage",
+          "detail": "the C++ engine records fewer provenance relation kinds than the Python oracle: statement",
+          "reason": "M2 provenance parity is not reached; C++ claims only located source/instance/cell relations and never precise spans",
+          "python": [
+            "instance",
+            "source",
+            "statement"
+          ],
+          "cpp": [
+            "instance",
+            "source"
+          ],
+          "coverage": {
+            "source": {
+              "python_only": 2,
+              "cpp_only": 0,
+              "python_total": 8,
+              "cpp_total": 6
+            },
+            "statement": {
+              "python_only": 1,
+              "cpp_only": 0,
+              "python_total": 1,
+              "cpp_total": 0
+            }
+          }
+        }
+      ],
+      "python_open": {
+        "ok": true,
+        "error": ""
+      },
+      "cpp_open": {
+        "ok": true,
+        "error": ""
+      },
+      "applied": 7,
+      "operations_detail": [
+        {
+          "operation": "connect",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "disconnect",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_instance",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "set_param",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "no instance, cell or port named '2380e2d7-c84a-5937-9489-68dc6b24697c' in this definition",
+          "cpp_error": "no instance, cell or port named '2380e2d7-c84a-5937-9489-68dc6b24697c' in this definition",
+          "diffs": []
+        },
+        {
+          "operation": "split_definition",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "no instance, cell or port named '2380e2d7-c84a-5937-9489-68dc6b24697c' in this definition",
+          "cpp_error": "no instance, cell or port named '2380e2d7-c84a-5937-9489-68dc6b24697c' in this definition",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:flatten",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'flatten'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: flatten",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:macro_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'macro_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: macro_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:generate_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'generate_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: generate_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:techmap_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'techmap_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: techmap_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:memory_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'memory_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: memory_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:move_layout",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'move_layout'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: move_layout",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:split_shared_branch",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'split_shared_branch'",
+          "cpp_error": "cell does not exist",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:diff_bogus_operation",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'diff_bogus_operation'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: diff_bogus_operation",
+          "diffs": []
+        }
+      ],
+      "history": [
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "redo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "discard",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        }
+      ],
+      "reopen_diffs": []
+    },
+    {
+      "fixture": "port_unused",
+      "ok": true,
+      "diffs": [],
+      "operations": [
+        "add_module",
+        "delete_module",
+        "add_port",
+        "delete_port",
+        "refuse:flatten",
+        "refuse:macro_body",
+        "refuse:generate_body",
+        "refuse:techmap_cell",
+        "refuse:memory_cell",
+        "refuse:move_layout",
+        "refuse:split_shared_branch",
+        "refuse:diff_bogus_operation"
+      ],
+      "notes": [
+        {
+          "code": "provenance-coverage",
+          "detail": "the C++ engine records fewer provenance relation kinds than the Python oracle: statement",
+          "reason": "M2 provenance parity is not reached; C++ claims only located source/instance/cell relations and never precise spans",
+          "python": [
+            "source",
+            "statement"
+          ],
+          "cpp": [
+            "source"
+          ],
+          "coverage": {
+            "statement": {
+              "python_only": 1,
+              "cpp_only": 0,
+              "python_total": 1,
+              "cpp_total": 0
+            }
+          }
+        }
+      ],
+      "python_open": {
+        "ok": true,
+        "error": ""
+      },
+      "cpp_open": {
+        "ok": true,
+        "error": ""
+      },
+      "applied": 4,
+      "operations_detail": [
+        {
+          "operation": "add_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:flatten",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'flatten'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: flatten",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:macro_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'macro_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: macro_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:generate_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'generate_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: generate_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:techmap_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'techmap_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: techmap_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:memory_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'memory_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: memory_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:move_layout",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'move_layout'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: move_layout",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:split_shared_branch",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'split_shared_branch'",
+          "cpp_error": "cell does not exist",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:diff_bogus_operation",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'diff_bogus_operation'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: diff_bogus_operation",
+          "diffs": []
+        }
+      ],
+      "history": [
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "redo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "discard",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        }
+      ],
+      "reopen_diffs": []
+    },
+    {
+      "fixture": "shared_def",
+      "ok": true,
+      "diffs": [],
+      "operations": [
+        "connect",
+        "disconnect",
+        "delete_instance",
+        "add_module",
+        "delete_module",
+        "add_port",
+        "delete_port",
+        "refuse:flatten",
+        "refuse:macro_body",
+        "refuse:generate_body",
+        "refuse:techmap_cell",
+        "refuse:memory_cell",
+        "refuse:move_layout",
+        "refuse:split_shared_branch",
+        "refuse:diff_bogus_operation"
+      ],
+      "notes": [
+        {
+          "code": "provenance-coverage",
+          "detail": "the C++ engine records fewer provenance relation kinds than the Python oracle: statement",
+          "reason": "M2 provenance parity is not reached; C++ claims only located source/instance/cell relations and never precise spans",
+          "python": [
+            "instance",
+            "source",
+            "statement"
+          ],
+          "cpp": [
+            "instance",
+            "source"
+          ],
+          "coverage": {
+            "source": {
+              "python_only": 4,
+              "cpp_only": 0,
+              "python_total": 12,
+              "cpp_total": 8
+            },
+            "statement": {
+              "python_only": 1,
+              "cpp_only": 0,
+              "python_total": 1,
+              "cpp_total": 0
+            }
+          }
+        }
+      ],
+      "python_open": {
+        "ok": true,
+        "error": ""
+      },
+      "cpp_open": {
+        "ok": true,
+        "error": ""
+      },
+      "applied": 7,
+      "operations_detail": [
+        {
+          "operation": "connect",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "disconnect",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_instance",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:flatten",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'flatten'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: flatten",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:macro_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'macro_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: macro_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:generate_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'generate_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: generate_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:techmap_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'techmap_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: techmap_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:memory_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'memory_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: memory_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:move_layout",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'move_layout'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: move_layout",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:split_shared_branch",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'split_shared_branch'",
+          "cpp_error": "cell does not exist",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:diff_bogus_operation",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'diff_bogus_operation'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: diff_bogus_operation",
+          "diffs": []
+        }
+      ],
+      "history": [
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "redo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "discard",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        }
+      ],
+      "reopen_diffs": []
+    },
+    {
+      "fixture": "shared_signal",
+      "ok": true,
+      "diffs": [],
+      "operations": [
+        "add_module",
+        "delete_module",
+        "add_port",
+        "delete_port",
+        "replace_operator",
+        "rewire_use_site",
+        "refuse:flatten",
+        "refuse:macro_body",
+        "refuse:generate_body",
+        "refuse:techmap_cell",
+        "refuse:memory_cell",
+        "refuse:move_layout",
+        "refuse:split_shared_branch",
+        "refuse:diff_bogus_operation"
+      ],
+      "notes": [
+        {
+          "code": "provenance-coverage",
+          "detail": "the C++ engine records fewer provenance relation kinds than the Python oracle: statement",
+          "reason": "M2 provenance parity is not reached; C++ claims only located source/instance/cell relations and never precise spans",
+          "python": [
+            "cell",
+            "source",
+            "statement"
+          ],
+          "cpp": [
+            "cell",
+            "source"
+          ],
+          "coverage": {
+            "statement": {
+              "python_only": 3,
+              "cpp_only": 0,
+              "python_total": 3,
+              "cpp_total": 0
+            }
+          }
+        }
+      ],
+      "python_open": {
+        "ok": true,
+        "error": ""
+      },
+      "cpp_open": {
+        "ok": true,
+        "error": ""
+      },
+      "applied": 6,
+      "operations_detail": [
+        {
+          "operation": "add_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "replace_operator",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "rewire_use_site",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:flatten",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'flatten'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: flatten",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:macro_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'macro_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: macro_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:generate_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'generate_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: generate_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:techmap_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'techmap_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: techmap_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:memory_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'memory_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: memory_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:move_layout",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'move_layout'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: move_layout",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:split_shared_branch",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'split_shared_branch'",
+          "cpp_error": "cell does not exist",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:diff_bogus_operation",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'diff_bogus_operation'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: diff_bogus_operation",
+          "diffs": []
+        }
+      ],
+      "history": [
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "redo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "discard",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        }
+      ],
+      "reopen_diffs": []
+    },
+    {
+      "fixture": "two_file",
+      "ok": true,
+      "diffs": [],
+      "operations": [
+        "connect",
+        "disconnect",
+        "delete_instance",
+        "add_module",
+        "delete_module",
+        "add_port",
+        "delete_port",
+        "split_definition",
+        "refuse:flatten",
+        "refuse:macro_body",
+        "refuse:generate_body",
+        "refuse:techmap_cell",
+        "refuse:memory_cell",
+        "refuse:move_layout",
+        "refuse:split_shared_branch",
+        "refuse:diff_bogus_operation"
+      ],
+      "notes": [
+        {
+          "code": "provenance-coverage",
+          "detail": "the C++ engine records fewer provenance relation kinds than the Python oracle: statement",
+          "reason": "M2 provenance parity is not reached; C++ claims only located source/instance/cell relations and never precise spans",
+          "python": [
+            "instance",
+            "source",
+            "statement"
+          ],
+          "cpp": [
+            "instance",
+            "source"
+          ],
+          "coverage": {
+            "source": {
+              "python_only": 2,
+              "cpp_only": 0,
+              "python_total": 8,
+              "cpp_total": 6
+            },
+            "statement": {
+              "python_only": 1,
+              "cpp_only": 0,
+              "python_total": 1,
+              "cpp_total": 0
+            }
+          }
+        }
+      ],
+      "python_open": {
+        "ok": true,
+        "error": ""
+      },
+      "cpp_open": {
+        "ok": true,
+        "error": ""
+      },
+      "applied": 7,
+      "operations_detail": [
+        {
+          "operation": "connect",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "disconnect",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_instance",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "split_definition",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "no instance, cell or port named 'f12f19a1-1966-5cde-a929-a6761e2adde8' in this definition",
+          "cpp_error": "no instance, cell or port named 'f12f19a1-1966-5cde-a929-a6761e2adde8' in this definition",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:flatten",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'flatten'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: flatten",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:macro_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'macro_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: macro_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:generate_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'generate_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: generate_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:techmap_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'techmap_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: techmap_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:memory_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'memory_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: memory_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:move_layout",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'move_layout'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: move_layout",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:split_shared_branch",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'split_shared_branch'",
+          "cpp_error": "cell does not exist",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:diff_bogus_operation",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'diff_bogus_operation'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: diff_bogus_operation",
+          "diffs": []
+        }
+      ],
+      "history": [
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "redo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "discard",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        }
+      ],
+      "reopen_diffs": []
+    },
+    {
+      "fixture": "two_inst",
+      "ok": true,
+      "diffs": [],
+      "operations": [
+        "connect",
+        "disconnect",
+        "delete_instance",
+        "add_module",
+        "delete_module",
+        "add_port",
+        "delete_port",
+        "replace_operator",
+        "rewire_use_site",
+        "split_definition",
+        "refuse:flatten",
+        "refuse:macro_body",
+        "refuse:generate_body",
+        "refuse:techmap_cell",
+        "refuse:memory_cell",
+        "refuse:move_layout",
+        "refuse:split_shared_branch",
+        "refuse:diff_bogus_operation"
+      ],
+      "notes": [
+        {
+          "code": "provenance-coverage",
+          "detail": "the C++ engine records fewer provenance relation kinds than the Python oracle: statement",
+          "reason": "M2 provenance parity is not reached; C++ claims only located source/instance/cell relations and never precise spans",
+          "python": [
+            "cell",
+            "instance",
+            "source",
+            "statement"
+          ],
+          "cpp": [
+            "cell",
+            "instance",
+            "source"
+          ],
+          "coverage": {
+            "source": {
+              "python_only": 6,
+              "cpp_only": 0,
+              "python_total": 20,
+              "cpp_total": 14
+            },
+            "statement": {
+              "python_only": 3,
+              "cpp_only": 0,
+              "python_total": 3,
+              "cpp_total": 0
+            }
+          }
+        },
+        {
+          "code": "port-reg-flag",
+          "detail": "the C++ engine reports is_reg=false for ports the Python oracle reads as registers: reg8.q",
+          "reason": "the C++ engine has no Verilog declaration scanner; port is_reg and declaration-precise port origins are not implemented in M2",
+          "python": [
+            "reg8.q"
+          ],
+          "cpp": []
+        }
+      ],
+      "python_open": {
+        "ok": true,
+        "error": ""
+      },
+      "cpp_open": {
+        "ok": true,
+        "error": ""
+      },
+      "applied": 9,
+      "operations_detail": [
+        {
+          "operation": "connect",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "disconnect",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_instance",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "replace_operator",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "rewire_use_site",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "split_definition",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "no instance, cell or port named '987eed0d-c43d-5e8a-9a83-24b30ee225cf' in this definition",
+          "cpp_error": "no instance, cell or port named '987eed0d-c43d-5e8a-9a83-24b30ee225cf' in this definition",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:flatten",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'flatten'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: flatten",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:macro_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'macro_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: macro_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:generate_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'generate_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: generate_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:techmap_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'techmap_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: techmap_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:memory_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'memory_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: memory_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:move_layout",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'move_layout'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: move_layout",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:split_shared_branch",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'split_shared_branch'",
+          "cpp_error": "cell does not exist",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:diff_bogus_operation",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'diff_bogus_operation'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: diff_bogus_operation",
+          "diffs": []
+        }
+      ],
+      "history": [
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "redo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "discard",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        }
+      ],
+      "reopen_diffs": []
+    },
+    {
+      "fixture": "width_mismatch",
+      "ok": true,
+      "diffs": [],
+      "operations": [
+        "connect",
+        "disconnect",
+        "delete_instance",
+        "add_module",
+        "delete_module",
+        "add_port",
+        "delete_port",
+        "replace_operator",
+        "rewire_use_site",
+        "split_definition",
+        "refuse:flatten",
+        "refuse:macro_body",
+        "refuse:generate_body",
+        "refuse:techmap_cell",
+        "refuse:memory_cell",
+        "refuse:move_layout",
+        "refuse:split_shared_branch",
+        "refuse:diff_bogus_operation"
+      ],
+      "notes": [
+        {
+          "code": "provenance-coverage",
+          "detail": "the C++ engine records fewer provenance relation kinds than the Python oracle: statement",
+          "reason": "M2 provenance parity is not reached; C++ claims only located source/instance/cell relations and never precise spans",
+          "python": [
+            "cell",
+            "instance",
+            "source",
+            "statement"
+          ],
+          "cpp": [
+            "cell",
+            "instance",
+            "source"
+          ],
+          "coverage": {
+            "source": {
+              "python_only": 6,
+              "cpp_only": 0,
+              "python_total": 20,
+              "cpp_total": 14
+            },
+            "statement": {
+              "python_only": 3,
+              "cpp_only": 0,
+              "python_total": 3,
+              "cpp_total": 0
+            }
+          }
+        },
+        {
+          "code": "port-reg-flag",
+          "detail": "the C++ engine reports is_reg=false for ports the Python oracle reads as registers: reg4.q",
+          "reason": "the C++ engine has no Verilog declaration scanner; port is_reg and declaration-precise port origins are not implemented in M2",
+          "python": [
+            "reg4.q"
+          ],
+          "cpp": []
+        }
+      ],
+      "python_open": {
+        "ok": true,
+        "error": ""
+      },
+      "cpp_open": {
+        "ok": true,
+        "error": ""
+      },
+      "applied": 9,
+      "operations_detail": [
+        {
+          "operation": "connect",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "disconnect",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_instance",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_module",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "add_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "delete_port",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "replace_operator",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "rewire_use_site",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "operation": "split_definition",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "no instance, cell or port named '08dcb3f2-ed74-5afb-9697-5214ed82bc15' in this definition",
+          "cpp_error": "no instance, cell or port named '08dcb3f2-ed74-5afb-9697-5214ed82bc15' in this definition",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:flatten",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'flatten'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: flatten",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:macro_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'macro_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: macro_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:generate_body",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'generate_body'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: generate_body",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:techmap_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'techmap_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: techmap_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:memory_cell",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'memory_cell'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: memory_cell",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:move_layout",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'move_layout'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: move_layout",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:split_shared_branch",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'split_shared_branch'",
+          "cpp_error": "cell does not exist",
+          "diffs": []
+        },
+        {
+          "operation": "refuse:diff_bogus_operation",
+          "python_ok": false,
+          "cpp_ok": false,
+          "python_error": "unknown operation kind 'diff_bogus_operation'",
+          "cpp_error": "operation is refused or not implemented in this support matrix: diff_bogus_operation",
+          "diffs": []
+        }
+      ],
+      "history": [
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "undo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "redo",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        },
+        {
+          "command": "discard",
+          "python_ok": true,
+          "cpp_ok": true,
+          "python_error": "",
+          "cpp_error": "",
+          "diffs": []
+        }
+      ],
+      "reopen_diffs": []
+    }
+  ],
+  "summary": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "declared_divergences": 18
+  }
+}

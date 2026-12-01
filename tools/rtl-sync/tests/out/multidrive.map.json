@@ -1,0 +1,219 @@
+{
+ "bits": {
+  "md#2": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "md",
+     "name": "a",
+     "object_kind": "port",
+     "pin": "a"
+    },
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "md",
+     "name": "b",
+     "object_kind": "port",
+     "pin": "b"
+    }
+   ]
+  }
+ },
+ "bits_auto_skipped": false,
+ "diagnostics": [],
+ "emit_bits": true,
+ "entries": [
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 74,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multidrive.v",
+   "kind": "ModuleHeader",
+   "prov": "module_src",
+   "start": 0,
+   "subject": {
+    "hdlname": "",
+    "kind": "module",
+    "lsb": 0,
+    "module": "md",
+    "msb": 0,
+    "name": "md"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 17,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multidrive.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 16,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "md",
+    "msb": 0,
+    "name": "a"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 20,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multidrive.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 19,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "md",
+    "msb": 0,
+    "name": "b"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 30,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multidrive.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 29,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "md",
+    "msb": 0,
+    "name": "w"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 17,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multidrive.v",
+   "kind": "PortDecl",
+   "prov": "port_wire_src",
+   "start": 16,
+   "subject": {
+    "hdlname": "",
+    "kind": "port",
+    "lsb": 0,
+    "module": "md",
+    "msb": 0,
+    "name": "a"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 20,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multidrive.v",
+   "kind": "PortDecl",
+   "prov": "port_wire_src",
+   "start": 19,
+   "subject": {
+    "hdlname": "",
+    "kind": "port",
+    "lsb": 0,
+    "module": "md",
+    "msb": 0,
+    "name": "b"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 30,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multidrive.v",
+   "kind": "PortDecl",
+   "prov": "port_wire_src",
+   "start": 29,
+   "subject": {
+    "hdlname": "",
+    "kind": "port",
+    "lsb": 0,
+    "module": "md",
+    "msb": 0,
+    "name": "w"
+   }
+  }
+ ],
+ "lines": [
+  0,
+  33,
+  49,
+  65,
+  75
+ ],
+ "mapping_id": "913eebb071fc18995bf0a884a77029e5c0eb0c93659d70690f10a21fbf9c4084",
+ "module_info": {
+  "md": {
+   "ambiguous": false,
+   "hdlname": "",
+   "paths": [
+    "md"
+   ],
+   "truncated": false
+  }
+ },
+ "netlist_sha256": "758ee3a48e6d2720272cdc2823e836c56aef4bf3b2930b6883259307657f4c54",
+ "nets": {
+  "md#a": [
+   "md#2"
+  ],
+  "md#b": [
+   "md#2"
+  ],
+  "md#w": [
+   "md#2"
+  ]
+ },
+ "schema": "sigflow.sourcemap/3",
+ "source": {
+  "bom": 0,
+  "bytes": 75,
+  "lines": 5,
+  "norm": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multidrive.v",
+  "path": "E:/EDA_Race/Cangku/new/SigFlow_FPGA_Cmake/Lab_Bear2/RTL_Viewer_Bear2/tools/rtl-sync/tests/fixtures/multidrive.v",
+  "sha256": "1014e19a693685ad173cceb7f4af27317f68ff8de0af0bd8dc24b0e69620e84b"
+ },
+ "sources": [
+  {
+   "bom": 0,
+   "bytes": 75,
+   "lines": 5,
+   "norm": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/rtl_viewer_bear2/tools/rtl-sync/tests/fixtures/multidrive.v",
+   "path": "E:/EDA_Race/Cangku/new/SigFlow_FPGA_Cmake/Lab_Bear2/RTL_Viewer_Bear2/tools/rtl-sync/tests/fixtures/multidrive.v",
+   "sha256": "1014e19a693685ad173cceb7f4af27317f68ff8de0af0bd8dc24b0e69620e84b"
+  }
+ ],
+ "stage": "rtl",
+ "stats": {
+  "ambiguous": 0,
+  "bad_format": 0,
+  "bits": 1,
+  "cells": 0,
+  "coarse": 0,
+  "const_bits": 0,
+  "entries": 7,
+  "generated": 0,
+  "modules": 1,
+  "multi_driver_bits": 1,
+  "nets": 3,
+  "no_src": 0,
+  "out_of_bounds": 0,
+  "path_mismatch": 0,
+  "ports": 3,
+  "sentinel": 0,
+  "undriven_bits": 0,
+  "with_src": 7
+ }
+}

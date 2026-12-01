@@ -1,0 +1,42 @@
+cmake_minimum_required(VERSION 3.20)
+project(sigflow_rtl_sync LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+
+set(SIGFLOW_3RD_DIR "" CACHE PATH "repository 3rd directory (nlohmann/json.hpp)")
+if(NOT SIGFLOW_3RD_DIR)
+  set(_probe "${CMAKE_CURRENT_LIST_DIR}")
+  foreach(_depth RANGE 6)
+    if(EXISTS "${_probe}/3rd/nlohmann/json.hpp")
+      set(SIGFLOW_3RD_DIR "${_probe}/3rd")
+      break()
+    endif()
+    get_filename_component(_probe "${_probe}/.." ABSOLUTE)
+  endforeach()
+endif()
+if(NOT EXISTS "${SIGFLOW_3RD_DIR}/nlohmann/json.hpp")
+  message(FATAL_ERROR "找不到 ${SIGFLOW_3RD_DIR}/nlohmann/json.hpp；用 -DSIGFLOW_3RD_DIR=... 指定")
+endif()
+
+add_library(rtl_sync_core STATIC src/source_map.cpp)
+target_include_directories(rtl_sync_core PUBLIC "${CMAKE_CURRENT_LIST_DIR}/src")
+target_include_directories(rtl_sync_core PRIVATE "${SIGFLOW_3RD_DIR}")
+
+add_executable(rtl-sync src/main.cpp)
+target_link_libraries(rtl-sync PRIVATE rtl_sync_core)
+target_include_directories(rtl-sync PRIVATE "${SIGFLOW_3RD_DIR}")
+
+add_executable(rtl-sync-selftest tests/selftest.cpp)
+target_link_libraries(rtl-sync-selftest PRIVATE rtl_sync_core)
+
+if(MINGW)
+  target_link_options(rtl-sync PRIVATE -static-libgcc -static-libstdc++)
+  target_link_options(rtl-sync-selftest PRIVATE -static-libgcc -static-libstdc++)
+endif()
+
+enable_testing()
+add_test(NAME rtl-sync-selftest COMMAND rtl-sync-selftest)

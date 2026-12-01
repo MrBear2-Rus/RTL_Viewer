@@ -1,0 +1,1389 @@
+{
+ "bits": {
+  "uart_fsm#\"0\"": {
+   "constant": "0",
+   "kind": "const",
+   "owners": []
+  },
+  "uart_fsm#\"1\"": {
+   "constant": "1",
+   "kind": "const",
+   "owners": []
+  },
+  "uart_fsm#\"x\"": {
+   "constant": "x",
+   "kind": "const",
+   "owners": []
+  },
+  "uart_fsm#10": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 5,
+     "module": "uart_fsm",
+     "name": "clk_count",
+     "object_kind": "port",
+     "pin": "clk_count"
+    }
+   ]
+  },
+  "uart_fsm#11": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 6,
+     "module": "uart_fsm",
+     "name": "clk_count",
+     "object_kind": "port",
+     "pin": "clk_count"
+    }
+   ]
+  },
+  "uart_fsm#12": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 7,
+     "module": "uart_fsm",
+     "name": "clk_count",
+     "object_kind": "port",
+     "pin": "clk_count"
+    }
+   ]
+  },
+  "uart_fsm#13": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 8,
+     "module": "uart_fsm",
+     "name": "clk_count",
+     "object_kind": "port",
+     "pin": "clk_count"
+    }
+   ]
+  },
+  "uart_fsm#14": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 9,
+     "module": "uart_fsm",
+     "name": "clk_count",
+     "object_kind": "port",
+     "pin": "clk_count"
+    }
+   ]
+  },
+  "uart_fsm#15": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "uart_fsm",
+     "name": "$procmux$14_CMP0",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "uart_fsm#16": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "uart_fsm",
+     "name": "$procmux$10",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "uart_fsm#17": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 1,
+     "module": "uart_fsm",
+     "name": "$procmux$10",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "uart_fsm#18": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "uart_fsm",
+     "name": "$auto$opt_dff.cc:220:make_patterns_logic$38",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "uart_fsm#19": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "uart_fsm",
+     "name": "$auto$ff.cc:266:slice$26",
+     "object_kind": "cell",
+     "pin": "Q"
+    }
+   ]
+  },
+  "uart_fsm#2": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "uart_fsm",
+     "name": "clk",
+     "object_kind": "port",
+     "pin": "clk"
+    }
+   ]
+  },
+  "uart_fsm#20": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 1,
+     "module": "uart_fsm",
+     "name": "$auto$ff.cc:266:slice$26",
+     "object_kind": "cell",
+     "pin": "Q"
+    }
+   ]
+  },
+  "uart_fsm#21": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "uart_fsm",
+     "name": "$procmux$20_CMP0",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "uart_fsm#22": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "uart_fsm",
+     "name": "$auto$opt_dff.cc:195:make_patterns_logic$28",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "uart_fsm#23": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "uart_fsm",
+     "name": "$eq$Lab_Bear2/samples/uart_fsm/uart_fsm.v:17$3",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "uart_fsm#24": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "uart_fsm",
+     "name": "$procmux$17_CMP0",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "uart_fsm#25": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "uart_fsm",
+     "name": "$auto$opt_dff.cc:195:make_patterns_logic$30",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "uart_fsm#26": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "uart_fsm",
+     "name": "$eq$Lab_Bear2/samples/uart_fsm/uart_fsm.v:18$4",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "uart_fsm#27": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "uart_fsm",
+     "name": "$auto$opt_dff.cc:195:make_patterns_logic$32",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "uart_fsm#28": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "uart_fsm",
+     "name": "$eq$Lab_Bear2/samples/uart_fsm/uart_fsm.v:19$5",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "uart_fsm#29": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "uart_fsm",
+     "name": "$procmux$11_CMP0",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "uart_fsm#3": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "uart_fsm",
+     "name": "rst_n",
+     "object_kind": "port",
+     "pin": "rst_n"
+    }
+   ]
+  },
+  "uart_fsm#30": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "uart_fsm",
+     "name": "$auto$opt_dff.cc:195:make_patterns_logic$34",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "uart_fsm#31": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "uart_fsm",
+     "name": "$auto$opt_dff.cc:195:make_patterns_logic$36",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "uart_fsm#32": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "uart_fsm",
+     "name": "$procmux$8",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "uart_fsm#33": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 1,
+     "module": "uart_fsm",
+     "name": "$procmux$8",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "uart_fsm#34": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "uart_fsm",
+     "name": "$procmux$12",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "uart_fsm#35": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 1,
+     "module": "uart_fsm",
+     "name": "$procmux$12",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "uart_fsm#36": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "uart_fsm",
+     "name": "$procmux$15",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "uart_fsm#37": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 1,
+     "module": "uart_fsm",
+     "name": "$procmux$15",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "uart_fsm#38": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "uart_fsm",
+     "name": "$procmux$18",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "uart_fsm#39": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 1,
+     "module": "uart_fsm",
+     "name": "$procmux$18",
+     "object_kind": "cell",
+     "pin": "Y"
+    }
+   ]
+  },
+  "uart_fsm#4": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "uart_fsm",
+     "name": "rx",
+     "object_kind": "port",
+     "pin": "rx"
+    }
+   ]
+  },
+  "uart_fsm#5": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 0,
+     "module": "uart_fsm",
+     "name": "clk_count",
+     "object_kind": "port",
+     "pin": "clk_count"
+    }
+   ]
+  },
+  "uart_fsm#6": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 1,
+     "module": "uart_fsm",
+     "name": "clk_count",
+     "object_kind": "port",
+     "pin": "clk_count"
+    }
+   ]
+  },
+  "uart_fsm#7": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 2,
+     "module": "uart_fsm",
+     "name": "clk_count",
+     "object_kind": "port",
+     "pin": "clk_count"
+    }
+   ]
+  },
+  "uart_fsm#8": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 3,
+     "module": "uart_fsm",
+     "name": "clk_count",
+     "object_kind": "port",
+     "pin": "clk_count"
+    }
+   ]
+  },
+  "uart_fsm#9": {
+   "kind": "wire",
+   "owners": [
+    {
+     "hdlname": "",
+     "index": 4,
+     "module": "uart_fsm",
+     "name": "clk_count",
+     "object_kind": "port",
+     "pin": "clk_count"
+    }
+   ]
+  }
+ },
+ "bits_auto_skipped": false,
+ "diagnostics": [
+  {
+   "detail": "opt_dff.cc:194:make_patterns_logic",
+   "object": "net $auto$opt_dff.cc:194:make_patterns_logic$27",
+   "reason": "generated",
+   "subject": "uart_fsm|wire|$auto$opt_dff.cc:194:make_patterns_logic$27"
+  },
+  {
+   "detail": "opt_dff.cc:194:make_patterns_logic",
+   "object": "net $auto$opt_dff.cc:194:make_patterns_logic$29",
+   "reason": "generated",
+   "subject": "uart_fsm|wire|$auto$opt_dff.cc:194:make_patterns_logic$29"
+  },
+  {
+   "detail": "opt_dff.cc:194:make_patterns_logic",
+   "object": "net $auto$opt_dff.cc:194:make_patterns_logic$31",
+   "reason": "generated",
+   "subject": "uart_fsm|wire|$auto$opt_dff.cc:194:make_patterns_logic$31"
+  },
+  {
+   "detail": "opt_dff.cc:194:make_patterns_logic",
+   "object": "net $auto$opt_dff.cc:194:make_patterns_logic$33",
+   "reason": "generated",
+   "subject": "uart_fsm|wire|$auto$opt_dff.cc:194:make_patterns_logic$33"
+  },
+  {
+   "detail": "opt_dff.cc:194:make_patterns_logic",
+   "object": "net $auto$opt_dff.cc:194:make_patterns_logic$35",
+   "reason": "generated",
+   "subject": "uart_fsm|wire|$auto$opt_dff.cc:194:make_patterns_logic$35"
+  },
+  {
+   "detail": "opt_dff.cc:219:make_patterns_logic",
+   "object": "net $auto$opt_dff.cc:219:make_patterns_logic$37",
+   "reason": "generated",
+   "subject": "uart_fsm|wire|$auto$opt_dff.cc:219:make_patterns_logic$37"
+  },
+  {
+   "detail": "procmux",
+   "object": "net $procmux$11_CMP",
+   "reason": "generated",
+   "subject": "uart_fsm|wire|$procmux$11_CMP"
+  },
+  {
+   "detail": "procmux",
+   "object": "net $procmux$12_Y",
+   "reason": "generated",
+   "subject": "uart_fsm|wire|$procmux$12_Y"
+  },
+  {
+   "detail": "procmux",
+   "object": "net $procmux$15_Y",
+   "reason": "generated",
+   "subject": "uart_fsm|wire|$procmux$15_Y"
+  },
+  {
+   "detail": "procmux",
+   "object": "net $procmux$17_CMP",
+   "reason": "generated",
+   "subject": "uart_fsm|wire|$procmux$17_CMP"
+  },
+  {
+   "detail": "procmux",
+   "object": "net $procmux$18_Y",
+   "reason": "generated",
+   "subject": "uart_fsm|wire|$procmux$18_Y"
+  },
+  {
+   "detail": "procmux",
+   "object": "net $procmux$20_CMP",
+   "reason": "generated",
+   "subject": "uart_fsm|wire|$procmux$20_CMP"
+  },
+  {
+   "detail": "procmux",
+   "object": "net $procmux$8_Y",
+   "reason": "generated",
+   "subject": "uart_fsm|wire|$procmux$8_Y"
+  },
+  {
+   "detail": "opt_dff.cc:195:make_patterns_logic",
+   "object": "cell $auto$opt_dff.cc:195:make_patterns_logic$28",
+   "reason": "generated",
+   "subject": "uart_fsm|cell|$auto$opt_dff.cc:195:make_patterns_logic$28"
+  },
+  {
+   "detail": "opt_dff.cc:195:make_patterns_logic",
+   "object": "cell $auto$opt_dff.cc:195:make_patterns_logic$30",
+   "reason": "generated",
+   "subject": "uart_fsm|cell|$auto$opt_dff.cc:195:make_patterns_logic$30"
+  },
+  {
+   "detail": "opt_dff.cc:195:make_patterns_logic",
+   "object": "cell $auto$opt_dff.cc:195:make_patterns_logic$32",
+   "reason": "generated",
+   "subject": "uart_fsm|cell|$auto$opt_dff.cc:195:make_patterns_logic$32"
+  },
+  {
+   "detail": "opt_dff.cc:195:make_patterns_logic",
+   "object": "cell $auto$opt_dff.cc:195:make_patterns_logic$34",
+   "reason": "generated",
+   "subject": "uart_fsm|cell|$auto$opt_dff.cc:195:make_patterns_logic$34"
+  },
+  {
+   "detail": "opt_dff.cc:195:make_patterns_logic",
+   "object": "cell $auto$opt_dff.cc:195:make_patterns_logic$36",
+   "reason": "generated",
+   "subject": "uart_fsm|cell|$auto$opt_dff.cc:195:make_patterns_logic$36"
+  },
+  {
+   "detail": "opt_dff.cc:220:make_patterns_logic",
+   "object": "cell $auto$opt_dff.cc:220:make_patterns_logic$38",
+   "reason": "generated",
+   "subject": "uart_fsm|cell|$auto$opt_dff.cc:220:make_patterns_logic$38"
+  },
+  {
+   "detail": "0.0-0.0",
+   "object": "cell $procmux$10",
+   "reason": "sentinel",
+   "subject": "uart_fsm|cell|$procmux$10"
+  },
+  {
+   "detail": "0.0-0.0",
+   "object": "cell $procmux$11_CMP0",
+   "reason": "sentinel",
+   "subject": "uart_fsm|cell|$procmux$11_CMP0"
+  },
+  {
+   "detail": "0.0-0.0",
+   "object": "cell $procmux$14_CMP0",
+   "reason": "sentinel",
+   "subject": "uart_fsm|cell|$procmux$14_CMP0"
+  },
+  {
+   "detail": "0.0-0.0",
+   "object": "cell $procmux$17_CMP0",
+   "reason": "sentinel",
+   "subject": "uart_fsm|cell|$procmux$17_CMP0"
+  },
+  {
+   "detail": "0.0-0.0",
+   "object": "cell $procmux$20_CMP0",
+   "reason": "sentinel",
+   "subject": "uart_fsm|cell|$procmux$20_CMP0"
+  }
+ ],
+ "emit_bits": true,
+ "entries": [
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 845,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "ModuleHeader",
+   "prov": "module_src",
+   "start": 61,
+   "subject": {
+    "hdlname": "",
+    "kind": "module",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "uart_fsm"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 790,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 344,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "$0\\state[1:0]"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 558,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 540,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "$eq$Lab_Bear2/samples/uart_fsm/uart_fsm.v:17$3_Y"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 628,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 610,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "$eq$Lab_Bear2/samples/uart_fsm/uart_fsm.v:18$4_Y"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 698,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 680,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "$eq$Lab_Bear2/samples/uart_fsm/uart_fsm.v:19$5_Y"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 98,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 95,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "clk"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 174,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 165,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "clk_count"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 121,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 116,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "rst_n"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 141,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 139,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "rx"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 194,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 192,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "st"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 337,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "NetDecl",
+   "prov": "wire_src",
+   "start": 332,
+   "subject": {
+    "hdlname": "",
+    "kind": "wire",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "state"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 98,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "PortDecl",
+   "prov": "port_wire_src",
+   "start": 95,
+   "subject": {
+    "hdlname": "",
+    "kind": "port",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "clk"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 174,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "PortDecl",
+   "prov": "port_wire_src",
+   "start": 165,
+   "subject": {
+    "hdlname": "",
+    "kind": "port",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "clk_count"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 121,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "PortDecl",
+   "prov": "port_wire_src",
+   "start": 116,
+   "subject": {
+    "hdlname": "",
+    "kind": "port",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "rst_n"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 141,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "PortDecl",
+   "prov": "port_wire_src",
+   "start": 139,
+   "subject": {
+    "hdlname": "",
+    "kind": "port",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "rx"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 194,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "PortDecl",
+   "prov": "port_wire_src",
+   "start": 192,
+   "subject": {
+    "hdlname": "",
+    "kind": "port",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "st"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": true,
+   "end": 790,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "AlwaysBlock",
+   "prov": "cell_src",
+   "start": 344,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "$auto$ff.cc:266:slice$26"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 558,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 540,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "$eq$Lab_Bear2/samples/uart_fsm/uart_fsm.v:17$3"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 628,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 610,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "$eq$Lab_Bear2/samples/uart_fsm/uart_fsm.v:18$4"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 698,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 680,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "$eq$Lab_Bear2/samples/uart_fsm/uart_fsm.v:19$5"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 782,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 443,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "$procmux$10"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 782,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 443,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "$procmux$11_CMP0"
+   }
+  },
+  {
+   "ambiguous": true,
+   "coarse": false,
+   "end": 628,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 610,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "$procmux$12"
+   }
+  },
+  {
+   "ambiguous": true,
+   "coarse": false,
+   "end": 650,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 606,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "$procmux$12"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 782,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 443,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "$procmux$14_CMP0"
+   }
+  },
+  {
+   "ambiguous": true,
+   "coarse": false,
+   "end": 558,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 540,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "$procmux$15"
+   }
+  },
+  {
+   "ambiguous": true,
+   "coarse": false,
+   "end": 580,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 536,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "$procmux$15"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 782,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 443,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "$procmux$17_CMP0"
+   }
+  },
+  {
+   "ambiguous": true,
+   "coarse": false,
+   "end": 487,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 485,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "$procmux$18"
+   }
+  },
+  {
+   "ambiguous": true,
+   "coarse": false,
+   "end": 510,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 481,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "$procmux$18"
+   }
+  },
+  {
+   "ambiguous": false,
+   "coarse": false,
+   "end": 782,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 443,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "$procmux$20_CMP0"
+   }
+  },
+  {
+   "ambiguous": true,
+   "coarse": false,
+   "end": 698,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 680,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "$procmux$8"
+   }
+  },
+  {
+   "ambiguous": true,
+   "coarse": false,
+   "end": 720,
+   "file": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "kind": "Expression",
+   "prov": "cell_src",
+   "start": 676,
+   "subject": {
+    "hdlname": "",
+    "kind": "cell",
+    "lsb": 0,
+    "module": "uart_fsm",
+    "msb": 0,
+    "name": "$procmux$8"
+   }
+  }
+ ],
+ "lines": [
+  0,
+  61,
+  79,
+  100,
+  123,
+  143,
+  176,
+  195,
+  198,
+  258,
+  318,
+  339,
+  340,
+  389,
+  430,
+  456,
+  511,
+  581,
+  651,
+  721,
+  767,
+  783,
+  791,
+  792,
+  836
+ ],
+ "mapping_id": "e2e56d75b63b7d9ae610f605da3eb7118dcfae82970800a1745df3caa636ab4f",
+ "module_info": {
+  "uart_fsm": {
+   "ambiguous": false,
+   "hdlname": "",
+   "paths": [
+    "uart_fsm"
+   ],
+   "truncated": false
+  }
+ },
+ "netlist_sha256": "38b9f4b6d8ebfcdee80da6f9188c4a0f4f3cfff5439339cf5b6436b3d468108c",
+ "nets": {
+  "uart_fsm#$0\\state[1:0]": [
+   "uart_fsm#16",
+   "uart_fsm#17"
+  ],
+  "uart_fsm#$auto$opt_dff.cc:194:make_patterns_logic$27": [
+   "uart_fsm#22"
+  ],
+  "uart_fsm#$auto$opt_dff.cc:194:make_patterns_logic$29": [
+   "uart_fsm#25"
+  ],
+  "uart_fsm#$auto$opt_dff.cc:194:make_patterns_logic$31": [
+   "uart_fsm#27"
+  ],
+  "uart_fsm#$auto$opt_dff.cc:194:make_patterns_logic$33": [
+   "uart_fsm#30"
+  ],
+  "uart_fsm#$auto$opt_dff.cc:194:make_patterns_logic$35": [
+   "uart_fsm#31"
+  ],
+  "uart_fsm#$auto$opt_dff.cc:219:make_patterns_logic$37": [
+   "uart_fsm#18"
+  ],
+  "uart_fsm#$eq$Lab_Bear2/samples/uart_fsm/uart_fsm.v:17$3_Y": [
+   "uart_fsm#23"
+  ],
+  "uart_fsm#$eq$Lab_Bear2/samples/uart_fsm/uart_fsm.v:18$4_Y": [
+   "uart_fsm#26"
+  ],
+  "uart_fsm#$eq$Lab_Bear2/samples/uart_fsm/uart_fsm.v:19$5_Y": [
+   "uart_fsm#28"
+  ],
+  "uart_fsm#$procmux$11_CMP": [
+   "uart_fsm#29"
+  ],
+  "uart_fsm#$procmux$12_Y": [
+   "uart_fsm#34",
+   "uart_fsm#35"
+  ],
+  "uart_fsm#$procmux$15_Y": [
+   "uart_fsm#36",
+   "uart_fsm#37"
+  ],
+  "uart_fsm#$procmux$17_CMP": [
+   "uart_fsm#24"
+  ],
+  "uart_fsm#$procmux$18_Y": [
+   "uart_fsm#38",
+   "uart_fsm#39"
+  ],
+  "uart_fsm#$procmux$20_CMP": [
+   "uart_fsm#21"
+  ],
+  "uart_fsm#$procmux$8_Y": [
+   "uart_fsm#32",
+   "uart_fsm#33"
+  ],
+  "uart_fsm#clk": [
+   "uart_fsm#2"
+  ],
+  "uart_fsm#clk_count": [
+   "uart_fsm#5",
+   "uart_fsm#6",
+   "uart_fsm#7",
+   "uart_fsm#8",
+   "uart_fsm#9",
+   "uart_fsm#10",
+   "uart_fsm#11",
+   "uart_fsm#12",
+   "uart_fsm#13",
+   "uart_fsm#14"
+  ],
+  "uart_fsm#rst_n": [
+   "uart_fsm#3"
+  ],
+  "uart_fsm#rx": [
+   "uart_fsm#4"
+  ],
+  "uart_fsm#st": [
+   "uart_fsm#15"
+  ],
+  "uart_fsm#state": [
+   "uart_fsm#19",
+   "uart_fsm#20"
+  ]
+ },
+ "schema": "sigflow.sourcemap/3",
+ "source": {
+  "bom": 0,
+  "bytes": 845,
+  "lines": 25,
+  "norm": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+  "path": "Lab_Bear2/samples/uart_fsm/uart_fsm.v",
+  "sha256": "bece95d2136afb9b27ba86c50fc507d7b6e0802b98e7d1ac1e80b88a8706c851"
+ },
+ "sources": [
+  {
+   "bom": 0,
+   "bytes": 845,
+   "lines": 25,
+   "norm": "e:/eda_race/cangku/new/sigflow_fpga_cmake/lab_bear2/samples/uart_fsm/uart_fsm.v",
+   "path": "Lab_Bear2/samples/uart_fsm/uart_fsm.v",
+   "sha256": "bece95d2136afb9b27ba86c50fc507d7b6e0802b98e7d1ac1e80b88a8706c851"
+  }
+ ],
+ "stage": "rtl",
+ "stats": {
+  "ambiguous": 4,
+  "bad_format": 0,
+  "bits": 41,
+  "cells": 19,
+  "coarse": 1,
+  "const_bits": 3,
+  "entries": 33,
+  "generated": 19,
+  "modules": 1,
+  "multi_driver_bits": 0,
+  "nets": 23,
+  "no_src": 0,
+  "out_of_bounds": 0,
+  "path_mismatch": 0,
+  "ports": 5,
+  "sentinel": 5,
+  "undriven_bits": 0,
+  "with_src": 29
+ }
+}

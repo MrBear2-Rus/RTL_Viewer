@@ -1,0 +1,11 @@
+{
+  "schema": "sigflow.sgraph-project/1",
+  "files": ["shared.v"],
+  "top": "m",
+  "language": "verilog-2005",
+  "device": "generic",
+  "synth": {
+    "id": "hier-proc-opt",
+    "passes": ["hierarchy -check -top {top}", "proc", "opt", "opt_clean"]
+  }
+}

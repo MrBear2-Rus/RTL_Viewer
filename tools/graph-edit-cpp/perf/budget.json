@@ -1,0 +1,18 @@
+﻿{
+    "note":  "median of session-bench runs; a regression is a median above the budget",
+    "generated":  "2026-11-22 14:29",
+    "fixtures":  {
+                     "medium-60":  {
+                                       "open_fresh_ms":  278,
+                                       "open_reopen_ms":  93,
+                                       "apply_ms":  116,
+                                       "state_ms":  3
+                                   },
+                     "picorv32":  {
+                                      "open_fresh_ms":  4822,
+                                      "open_reopen_ms":  1503,
+                                      "apply_ms":  2394,
+                                      "state_ms":  78
+                                  }
+                 }
+}

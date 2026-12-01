@@ -1,0 +1,53 @@
+{
+  "modules": {
+    "m": {
+      "ports": {
+        "a": {
+          "direction": "input",
+          "bits": [
+            2
+          ]
+        },
+        "y": {
+          "direction": "output",
+          "bits": [
+            4
+          ]
+        }
+      },
+      "cells": {
+        "c0": {
+          "type": "$buf",
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [
+              2
+            ],
+            "Y": [
+              4
+            ]
+          }
+        },
+        "c1": {
+          "type": "$buf",
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [
+              2
+            ],
+            "Y": [
+              4
+            ]
+          }
+        }
+      },
+      "netnames": {}
+    }
+  }
+}
