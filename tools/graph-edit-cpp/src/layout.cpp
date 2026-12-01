@@ -13,12 +13,13 @@
 namespace sigflow::graph_edit {
 namespace {
 using Json = nlohmann::json;
-constexpr double kNodeWidth = 190;
-constexpr double kPortWidth = 110;
-constexpr double kMinHeight = 64;
-constexpr double kPinSpacing = 20;
-constexpr double kColumnGap = 300;
-constexpr double kRowGap = 40;
+constexpr double kNodeWidth = 160;
+constexpr double kGateWidth = 108;
+constexpr double kPortWidth = 96;
+constexpr double kMinHeight = 52;
+constexpr double kPinSpacing = 18;
+constexpr double kColumnGap = 210;
+constexpr double kRowGap = 32;
 constexpr double kMargin = 40;
 
 struct Pin { std::string name; std::string side; int width = 1; };
@@ -549,7 +550,7 @@ Json ComputeLayout(const Json& graph, const Json& previous) {
                 } else {
                     pins = index.PinsOf(node_id);
                 }
-                const double width = is_port ? kPortWidth : kNodeWidth;
+                const double width = is_port ? kPortWidth : (kind == "cell" ? kGateWidth : kNodeWidth);
                 const double height =
                     std::max(kMinHeight, kPinSpacing * std::max<size_t>(1, pins.size()) + 20);
                 const auto old = previous_nodes.find(node_id);

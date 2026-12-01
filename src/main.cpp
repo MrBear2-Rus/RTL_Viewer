@@ -52,8 +52,10 @@
 #include "atomic_replace.h"
 #include "transaction.h"
 #include "nlohmann/json.hpp"
+#if defined(RTLVIEWER_ENABLE_WORKBENCH)
 #include "RtlWorkbenchPanel.h"
 #include "eda-rtl-project/RtlProjectService.h"
+#endif
 
 namespace fs = std::filesystem;
 using json = nlohmann::json;
@@ -278,57 +280,85 @@ static std::string SynthesizeToJson(const std::string& verilogPath, const std::s
         return std::string(std::istreambuf_iterator<char>(input), std::istreambuf_iterator<char>());
     }
     if (fsm && kiss2Path != nullptr && kiss2Path->empty())
-        *kiss2Path = (tmpDir / "fsm.kiss2").string();
+        *kiss2Path = (tmpDir / "fsm.kiss2").generic_string();
 
     // 顶层模块：显式给了就用；没给则交给 yosys 自动判定。
-    // （旧实现按文件名猜 top，模块名与文件名不一致时必然失败。）
     const bool auto_top = top.empty();
+    const fs::path engine = FindRtlEngine();
+    std::error_code yosysEc;
+    const bool hasExternalYosys = !yosys.empty() && yosys != "yosys.exe" && fs::exists(fs::u8path(yosys), yosysEc);
+    const bool useEmbeddedEngine = !engine.empty() && (fsm || !techmap || !hasExternalYosys);
 
-    std::ofstream scriptFile(script);
-    // include 搜索路径：主文件与附加文件的目录（verilog_defaults -add -I<dir>）
+    // Stage sources into ASCII temp paths so Yosys script `read_verilog` succeeds even on Chinese directories.
+    auto stageSource = [&](const std::string& rawUtf8, int idx) -> std::string {
+        fs::path srcPath;
+        try { srcPath = fs::u8path(rawUtf8); } catch (...) { srcPath = fs::path(rawUtf8); }
+        std::string ext = srcPath.extension().string();
+        if (ext.empty()) ext = ".v";
+        const fs::path staged = tmpDir / ("src_" + std::to_string(idx) + ext);
+        std::ifstream in(srcPath, std::ios::binary);
+        if (!in) in.open(rawUtf8, std::ios::binary);
+        if (!in) return rawUtf8;
+        std::ofstream out(staged, std::ios::binary);
+        out << in.rdbuf();
+        return staged.generic_string();
+    };
+
+    std::ofstream scriptFile(script, std::ios::binary);
     std::set<std::string> includeDirs;
     auto addDir = [&](const std::string& file) {
-        const fs::path dir = fs::path(file).parent_path();
-        if (!dir.empty()) includeDirs.insert(dir.string());
+        fs::path p;
+        try { p = fs::u8path(file); } catch (...) { p = fs::path(file); }
+        const fs::path dir = p.parent_path();
+        if (!dir.empty()) includeDirs.insert(wxString(dir.wstring()).ToStdString(wxConvUTF8));
     };
     addDir(verilogPath);
     for (const auto& extra : extraSources) addDir(extra);
     for (const auto& dir : projectIncludes) includeDirs.insert(dir);
     for (const auto& dir : includeDirs)
-        scriptFile << "verilog_defaults -add -I" << dir << "\n";
+        scriptFile << "verilog_defaults -add -I\"" << dir << "\"\n";
     for (const auto& define : projectDefines)
         scriptFile << "verilog_defaults -add -D" << define << "\n";
-    scriptFile << "read_verilog \"" << verilogPath << "\"\n";
+
+    int stageIdx = 0;
+    const bool isSv = verilogPath.size() >= 3 &&
+                      (verilogPath.substr(verilogPath.size() - 3) == ".sv" ||
+                       verilogPath.substr(verilogPath.size() - 3) == ".SV");
+    const std::string readCmd = isSv ? "read_verilog -sv \"" : "read_verilog \"";
+    scriptFile << readCmd << stageSource(verilogPath, stageIdx++) << "\"\n";
     for (const auto& extra : extraSources)
-        scriptFile << "read_verilog \"" << extra << "\"\n";
+        scriptFile << readCmd << stageSource(extra, stageIdx++) << "\"\n";
+
     if (!auto_top) scriptFile << "hierarchy -top " << top << "\n";
-    else if (!techmap) scriptFile << "hierarchy -auto-top\n";
+    else if (!techmap || useEmbeddedEngine) scriptFile << "hierarchy -auto-top\n";
+
     if (techmap) {
-        // Device-mapped netlist: LUT4/LUT2/DFFC/DFFCE/ALU/MUX2_LUT5/IBUF/OBUF.
-        // synth_gowin also pulls in the primitive library modules; BuildDesign
-        // skips those.  synth_gowin 未给 -top 时自身即 -auto-top。
-        scriptFile << "synth_gowin" << (auto_top ? "" : " -top " + top) << "\n";
+        if (!useEmbeddedEngine) {
+            scriptFile << "synth_gowin" << (auto_top ? "" : " -top " + top) << "\n";
+        } else {
+            // Standalone fallback via embedded rtl-engine when external Gowin Yosys share is absent:
+            scriptFile << "proc\nopt\nmemory\nsimplemap\nopt_clean\n";
+        }
     } else if (fsm) {
-        // fsm_extract keeps the FSM as a $fsm cell; the plain `fsm` pass would
-        // map it to gates and destroy the state/transition table.
-        scriptFile << "proc\nfsm_detect\nfsm_extract\n";
-        // NOTE: fsm_export does NOT strip quotes — a quoted path becomes part of
-        // the filename and the write fails ("Could not open file ...").  The temp
-        // directory has no spaces, so emit the path bare.
+        scriptFile << "proc\nopt_expr\nopt_clean\nfsm_detect\nfsm_extract\n";
         scriptFile << "fsm_export -o " << (kiss2Path ? *kiss2Path : std::string()) << "\n";
     } else {
         scriptFile << "proc\nopt\n";
     }
-    scriptFile << "write_json \"" << outJson.string() << "\"\n";
+    scriptFile << "write_json \"" << outJson.generic_string() << "\"\n";
     scriptFile.close();
 
-    // NOTE: no "2>&1" here — wxExecute does not go through cmd.exe, so a shell
-    // redirection would be passed to yosys as an extra argument and fail.
-    std::string cmd = "\"" + yosys + "\" -q -s \"" + script.string() + "\"";
-    wxArrayString output;
-    const int code = wxExecute(wxString::FromUTF8(cmd), output, wxEXEC_SYNC | wxEXEC_HIDE_CONSOLE);
+    wxString cmd;
+    if (useEmbeddedEngine) {
+        cmd = "\"" + wxString(engine.wstring()) + "\" --script \"" + wxString(script.wstring()) + "\"";
+    } else {
+        cmd = wxString::FromUTF8("\"" + yosys + "\" -q -s \"" + script.string() + "\"");
+    }
+    wxArrayString output, errors;
+    const int code = wxExecute(cmd, output, errors, wxEXEC_SYNC | wxEXEC_HIDE_CONSOLE);
     std::string log;
-    for (const auto& line : output) log += line.ToStdString() + "\n";
+    for (const auto& line : output) log += line.ToStdString(wxConvUTF8) + "\n";
+    for (const auto& line : errors) log += line.ToStdString(wxConvUTF8) + "\n";
     if (logOut) *logOut = log;
     if (code != 0) return "";
 
@@ -408,7 +438,9 @@ static Kind Classify(const json& cell, bool isSubmodule) {
     if (isSubmodule) return Kind::Hier;
     const std::string type = cell.value("type", "");
     if (type.rfind("$dff", 0) == 0 || type.rfind("$adff", 0) == 0 ||
-        type.rfind("$sdff", 0) == 0 || type.find("$latch") != std::string::npos)
+        type.rfind("$sdff", 0) == 0 || type.rfind("$_DFF", 0) == 0 ||
+        type.rfind("$_SDFF", 0) == 0 || type.rfind("$_DLATCH", 0) == 0 ||
+        type.find("$latch") != std::string::npos)
         return Kind::Reg;
     return Kind::Comb;
 }
@@ -2068,7 +2100,8 @@ private:
             return;
         }
         if ((n.kind == Kind::Reg || n.kind == Kind::Comb) && onEnterCluster_) {
-            onEnterCluster_(n.type);
+            const std::string rawCell = n.id.rfind("cell:", 0) == 0 ? n.id.substr(5) : n.id;
+            onEnterCluster_(rawCell + "\t" + n.type + "\t" + n.name);
             return;
         }
         if (n.width > 1) {
@@ -2472,6 +2505,7 @@ public:
         // U5.8: the fragment library, re-checked entry by entry on open.
         libraryPanel_ = new SgLibraryPanel(book_);
         book_->AddPage(libraryPanel_, "Library");
+#if defined(RTLVIEWER_ENABLE_WORKBENCH)
         rtlProjectService_ = std::make_unique<eda::rtl::RtlProjectService>();
         workbenchPanel_ = new sigflow::workbench::RtlWorkbenchPanel(book_);
         workbenchPanel_->SetProjectService(rtlProjectService_.get());
@@ -2493,6 +2527,7 @@ public:
                 sourceCtrl_->ShowPosition(pos);
             });
         book_->AddPage(workbenchPanel_, "Workbench (Multi-RTL & Sim)");
+#endif
         // Auto-load the library that sits next to the working directory, so the page
         // is useful on open instead of empty until someone presses a button.
         {
@@ -4419,6 +4454,7 @@ public:
         book_->SetSelection(0);
         Layout();
         SetStatusText("RTL overview ready; double-click a module or block to enter editable gates");
+#if defined(RTLVIEWER_ENABLE_WORKBENCH)
         if (rtlProjectService_ && workbenchPanel_) {
             std::string err;
             const std::string rootUtf8 = toUtf8Path(root);
@@ -4432,11 +4468,13 @@ public:
             rtlProjectService_->ReindexIncremental();
             workbenchPanel_->RefreshFromProject();
         }
+#endif
         } catch (const std::exception& e) {
             SetStatusText(wxString::FromUTF8(std::string("Open single graph failed: ") + e.what()));
         }
     }
 
+#if defined(RTLVIEWER_ENABLE_WORKBENCH)
     void SwitchToWorkbenchTab() {
         if (!book_ || !workbenchPanel_) return;
         for (size_t i = 0; i < book_->GetPageCount(); ++i) {
@@ -4609,6 +4647,74 @@ public:
         if (workbenchPanel_) workbenchPanel_->RefreshFromProject();
         LoadRtlProjectIntoMainTabs();
     }
+#else
+    void OnOpenRtlProject(wxCommandEvent&) {
+        wxFileDialog dlg(this, "Open Project JSON", "", "",
+                         "Project JSON (*.json)|*.json|All files (*.*)|*.*",
+                         wxFD_OPEN | wxFD_FILE_MUST_EXIST);
+        if (dlg.ShowModal() != wxID_OK) return;
+        std::ifstream in(fs::path(dlg.GetPath().wc_str()), std::ios::binary);
+        json doc = json::parse(in, nullptr, false);
+        if (!doc.is_object() || !doc.contains("files") || !doc["files"].is_array()) {
+            wxMessageBox("Invalid project JSON (expected a 'files' array).", "Open Project", wxOK | wxICON_ERROR, this);
+            return;
+        }
+        const fs::path base = fs::path(dlg.GetPath().wc_str()).parent_path();
+        std::vector<wxString> sources;
+        for (const auto& f : doc["files"]) {
+            if (!f.is_string()) continue;
+            fs::path fp = fs::u8path(f.get<std::string>());
+            if (fp.is_relative()) fp = base / fp;
+            sources.push_back(wxString(fp.wstring()));
+        }
+        if (sources.empty()) return;
+        projectTop_ = doc.value("top", std::string());
+        extraSources_.assign(sources.begin() + 1, sources.end());
+        OpenSourcesInSingleGraph(sources);
+        Load(sources.front());
+    }
+
+    void OnImportRtlFiles(wxCommandEvent&) {
+        wxFileDialog dlg(this, "Import RTL Files", "", "",
+                         "RTL files (*.v;*.sv;*.vh;*.svh)|*.v;*.sv;*.vh;*.svh|All files (*.*)|*.*",
+                         wxFD_OPEN | wxFD_FILE_MUST_EXIST | wxFD_MULTIPLE);
+        if (dlg.ShowModal() != wxID_OK) return;
+        wxArrayString paths;
+        dlg.GetPaths(paths);
+        if (paths.IsEmpty()) return;
+        std::vector<wxString> sources;
+        for (const auto& p : paths) sources.push_back(p);
+        extraSources_.assign(sources.begin() + 1, sources.end());
+        OpenSourcesInSingleGraph(sources);
+        Load(sources.front());
+    }
+
+    void OnImportFilelist(wxCommandEvent&) {
+        wxFileDialog dlg(this, "Import .f Filelist", "", "",
+                         "Filelist (*.f;*.flist)|*.f;*.flist|All files (*.*)|*.*",
+                         wxFD_OPEN | wxFD_FILE_MUST_EXIST);
+        if (dlg.ShowModal() != wxID_OK) return;
+        const fs::path flist = fs::path(dlg.GetPath().wc_str());
+        const fs::path base = flist.parent_path();
+        std::ifstream in(flist);
+        std::vector<wxString> sources;
+        std::string line;
+        while (std::getline(in, line)) {
+            while (!line.empty() && (line.back() == '\r' || line.back() == ' ' || line.back() == '\t')) line.pop_back();
+            size_t s = 0;
+            while (s < line.size() && (line[s] == ' ' || line[s] == '\t')) ++s;
+            line = line.substr(s);
+            if (line.empty() || line[0] == '#' || line.rfind("//", 0) == 0 || line[0] == '+') continue;
+            fs::path fp = fs::u8path(line);
+            if (fp.is_relative()) fp = base / fp;
+            if (fs::exists(fp)) sources.push_back(wxString(fp.wstring()));
+        }
+        if (sources.empty()) return;
+        extraSources_.assign(sources.begin() + 1, sources.end());
+        OpenSourcesInSingleGraph(sources);
+        Load(sources.front());
+    }
+#endif
 
     /// 循环同一节点的多个源码候选（合并单元/共享表达式）。
     void NextSourceCandidate() {
@@ -5022,8 +5128,10 @@ public:
     Canvas* techmapCanvas_ = nullptr;
     Canvas* seirCanvas_ = nullptr;
     SgLibraryPanel* libraryPanel_ = nullptr;
+#if defined(RTLVIEWER_ENABLE_WORKBENCH)
     std::unique_ptr<eda::rtl::RtlProjectService> rtlProjectService_;
     sigflow::workbench::RtlWorkbenchPanel* workbenchPanel_ = nullptr;
+#endif
     std::map<std::string, SeirOrigin> seirOrigins_;
     bool seirStale_ = false;
     bool seirProjecting_ = false;

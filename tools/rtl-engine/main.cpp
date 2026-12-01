@@ -207,7 +207,11 @@ extern "C" SIGFLOW_SCRIPT_API int sigflow_rtl_script_run(const char* script_path
 #include <filesystem>
 #include <stdexcept>
 #include <vector>
+#if __has_include(<nlohmann/json.hpp>)
+#include <nlohmann/json.hpp>
+#else
 #include "../../../../3rd/nlohmann/json.hpp"
+#endif
 #if defined(_WIN32)
 #include <windows.h>
 #include <shellapi.h>

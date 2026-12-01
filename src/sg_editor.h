@@ -768,6 +768,7 @@ private:
     std::string searchQuery_;
     std::vector<std::pair<std::string, std::string>> searchMatches_;  // id, name
     int searchCurrent_ = -1;
+    std::string pendingFocusQuery_;
 
     SgCanvas* canvas_ = nullptr;
     // U9.1: deadlines are checked on the UI thread, because that is where a timeout becomes a

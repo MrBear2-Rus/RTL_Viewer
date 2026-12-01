@@ -801,7 +801,9 @@ void SgCanvas::RebuildIndex() {
         const std::string key = "e#" + std::to_string(index);
         edgeKeys_.push_back(key);
         scene_.Add(key,
-                   perf::SceneRect::FromPoints(edge.x1, edge.y1, edge.x2, edge.y2), true);
+                   perf::SceneRect::FromPoints(edge.x1, edge.y1, edge.x2, edge.y2)
+                       .Inflated(edge.x2 <= edge.x1 + 12.0 ? 56.0 : 16.0),
+                   true);
         nodeEdges_[edge.fromOwner].push_back(index);
         nodeEdges_[edge.toOwner].push_back(index);
     }
@@ -821,7 +823,8 @@ void SgCanvas::ReindexNode(const std::string& nodeId) {
         if (index >= view_.edges.size()) continue;
         const SgEdge& edge = view_.edges[index];
         scene_.Update(edgeKeys_[index],
-                      perf::SceneRect::FromPoints(edge.x1, edge.y1, edge.x2, edge.y2));
+                      perf::SceneRect::FromPoints(edge.x1, edge.y1, edge.x2, edge.y2)
+                          .Inflated(edge.x2 <= edge.x1 + 12.0 ? 56.0 : 16.0));
     }
 }
 
@@ -1310,7 +1313,7 @@ void SgCanvas::OnPaint(wxPaintEvent&) {
     const auto outsideDamage = [&](double left, double top, double right, double bottom) {
         if (!partialPaint) return false;
         constexpr double kSlackX = 160.0;
-        constexpr double kSlackY = 24.0;
+        constexpr double kSlackY = 68.0;
         return right + kSlackX < damageBox.GetLeft() || left - kSlackX > damageBox.GetRight() ||
                bottom + kSlackY < damageBox.GetTop() || top - kSlackY > damageBox.GetBottom();
     };
@@ -1345,37 +1348,117 @@ void SgCanvas::OnPaint(wxPaintEvent&) {
         std::sort(edgeOrder.begin(), edgeOrder.end());
         frameStats_.edges_visible = edgeOrder.size();
     }
+    // Pre-assign channel track offsets per column gap & driver pin so distinct nets never stack
+    // into one vertical line, while fan-outs of the same driver share one trunk + junction dots.
+    struct ChannelSlot {
+        std::vector<std::string> drivers;
+    };
+    std::map<long, ChannelSlot> channels;
+    std::map<std::string, std::vector<double>> trunkYs;
+    for (const std::size_t index : edgeOrder) {
+        const SgEdge& edge = definition->edges[index];
+        if (edge.x2 <= edge.x1 + 12.0) continue;
+        const long bucket = std::lround(((edge.x1 + edge.x2) * 0.5) / 80.0);
+        const std::string drvKey = std::to_string(bucket) + "|" + edge.fromOwner + ":" + edge.fromPin;
+        auto& vec = channels[bucket].drivers;
+        if (std::find(vec.begin(), vec.end(), drvKey) == vec.end()) vec.push_back(drvKey);
+    }
+    const auto computeForwardMidX = [&](const SgEdge& edge, const wxPoint2DDouble& a,
+                                        const wxPoint2DDouble& b) -> double {
+        const long bucket = std::lround(((edge.x1 + edge.x2) * 0.5) / 80.0);
+        const std::string drvKey = std::to_string(bucket) + "|" + edge.fromOwner + ":" + edge.fromPin;
+        const auto chIt = channels.find(bucket);
+        double mid = (a.m_x + b.m_x) * 0.5;
+        if (chIt != channels.end() && chIt->second.drivers.size() > 1) {
+            const auto& vec = chIt->second.drivers;
+            const auto pos = std::find(vec.begin(), vec.end(), drvKey);
+            if (pos != vec.end()) {
+                const double idx = static_cast<double>(pos - vec.begin());
+                const double center = (static_cast<double>(vec.size()) - 1.0) * 0.5;
+                const double spacing = std::min(8.0 * scale_,
+                                                std::max(2.5, (b.m_x - a.m_x - 20.0 * scale_) /
+                                                                  static_cast<double>(vec.size())));
+                mid += (idx - center) * spacing;
+            }
+        }
+        const double minX = a.m_x + std::min(10.0 * scale_, (b.m_x - a.m_x) * 0.25);
+        const double maxX = b.m_x - std::min(10.0 * scale_, (b.m_x - a.m_x) * 0.25);
+        return std::clamp(mid, minX, std::max(minX, maxX));
+    };
+    const auto appendWireRoute = [&](wxGraphicsPath& path, const SgEdge& edge,
+                                     const wxPoint2DDouble& a, const wxPoint2DDouble& b,
+                                     int fbIndex, double* outMidX) {
+        if (b.m_x > a.m_x + 12.0 * scale_) {
+            const double mid = computeForwardMidX(edge, a, b);
+            if (outMidX) *outMidX = mid;
+            path.MoveToPoint(a.m_x, a.m_y);
+            path.AddLineToPoint(mid, a.m_y);
+            path.AddLineToPoint(mid, b.m_y);
+            path.AddLineToPoint(b.m_x, b.m_y);
+        } else {
+            // Feedback / backward edge: route a 5-segment loop above the gate row
+            const double stub = 14.0 * scale_;
+            const double sx = a.m_x + stub;
+            const double dx = b.m_x - stub;
+            const double detourY =
+                std::min(a.m_y, b.m_y) - (30.0 + static_cast<double>(fbIndex % 5) * 7.0) * scale_;
+            if (outMidX) *outMidX = (sx + dx) * 0.5;
+            path.MoveToPoint(a.m_x, a.m_y);
+            path.AddLineToPoint(sx, a.m_y);
+            path.AddLineToPoint(sx, detourY);
+            path.AddLineToPoint(dx, detourY);
+            path.AddLineToPoint(dx, b.m_y);
+            path.AddLineToPoint(b.m_x, b.m_y);
+        }
+    };
+
     struct HotWire {
         const SgEdge* edge = nullptr;
         wxColour colour;
         double width = 1.6;
+        int fbIndex = 0;
     };
     std::vector<HotWire> hotWires;
     wxGraphicsPath wirePath = gc->CreatePath();
+    wxGraphicsPath junctionPath = gc->CreatePath();
     bool hasPlainWire = false;
+    bool hasJunctions = false;
+    int feedbackCounter = 0;
+    struct TrunkInfo {
+        double midX = 0.0;
+        double srcY = 0.0;
+        std::vector<double> dstYs;
+    };
+    std::map<std::string, TrunkInfo> fanoutTrunks;
+
     for (const std::size_t index : edgeOrder) {
         const SgEdge& edge = definition->edges[index];
         const wxPoint2DDouble a = ToScreen(edge.x1, edge.y1);
         const wxPoint2DDouble b = ToScreen(edge.x2, edge.y2);
-        // The elbow route stays inside the bounding box of its two endpoints, so that box is the
-        // wire's screen footprint.
         if (outsideDamage(std::min(a.m_x, b.m_x), std::min(a.m_y, b.m_y),
                           std::max(a.m_x, b.m_x), std::max(a.m_y, b.m_y))) {
             continue;
         }
+        const bool isFeedback = !(b.m_x > a.m_x + 12.0 * scale_);
+        const int fbIdx = isFeedback ? feedbackCounter++ : 0;
         const bool highlighted = EdgeHighlighted(edge);
         const bool hot = !selected_.empty() &&
                          (edge.fromOwner == selected_ || edge.toOwner == selected_);
         if (highlighted || hot) {
             hotWires.push_back({&edge, highlighted ? SgHighlightEdge() : SgWireHot(),
-                                highlighted ? 3.4 : 2.4});
+                                highlighted ? 3.4 : 2.4, fbIdx});
             continue;
         }
-        const double mid = (a.m_x + b.m_x) / 2;
-        wirePath.MoveToPoint(a.m_x, a.m_y);
-        wirePath.AddLineToPoint(mid, a.m_y);
-        wirePath.AddLineToPoint(mid, b.m_y);
-        wirePath.AddLineToPoint(b.m_x, b.m_y);
+        double midX = 0.0;
+        appendWireRoute(wirePath, edge, a, b, fbIdx, &midX);
+        if (!isFeedback) {
+            const long bucket = std::lround(((edge.x1 + edge.x2) * 0.5) / 80.0);
+            const std::string drvKey = std::to_string(bucket) + "|" + edge.fromOwner + ":" + edge.fromPin;
+            auto& tr = fanoutTrunks[drvKey];
+            tr.midX = midX;
+            tr.srcY = a.m_y;
+            tr.dstYs.push_back(b.m_y);
+        }
         hasPlainWire = true;
         ++frameStats_.drawn_items;
     }
@@ -1384,16 +1467,25 @@ void SgCanvas::OnPaint(wxPaintEvent&) {
         gc->StrokePath(wirePath);
         ++paintCounters_.set_pen;
         ++paintCounters_.stroke_path;
+        if (drawBodyDetail) {
+            const double jr = std::clamp(2.4 * scale_, 1.8, 3.2);
+            for (const auto& kv : fanoutTrunks) {
+                if (kv.second.dstYs.size() < 2) continue;
+                junctionPath.AddEllipse(kv.second.midX - jr, kv.second.srcY - jr, jr * 2.0, jr * 2.0);
+                hasJunctions = true;
+            }
+            if (hasJunctions) {
+                gc->SetBrush(wxBrush(SgWire()));
+                gc->SetPen(*wxTRANSPARENT_PEN);
+                gc->FillPath(junctionPath);
+            }
+        }
     }
     for (const HotWire& hot : hotWires) {
         const wxPoint2DDouble a = ToScreen(hot.edge->x1, hot.edge->y1);
         const wxPoint2DDouble b = ToScreen(hot.edge->x2, hot.edge->y2);
-        const double mid = (a.m_x + b.m_x) / 2;
         wxGraphicsPath path = gc->CreatePath();
-        path.MoveToPoint(a.m_x, a.m_y);
-        path.AddLineToPoint(mid, a.m_y);
-        path.AddLineToPoint(mid, b.m_y);
-        path.AddLineToPoint(b.m_x, b.m_y);
+        appendWireRoute(path, *hot.edge, a, b, hot.fbIndex, nullptr);
         gc->SetPen(wxPen(hot.colour, hot.width));
         gc->StrokePath(path);
         ++paintCounters_.create_path;

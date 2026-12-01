@@ -2395,6 +2395,11 @@ void SgView::AdoptResult(const sgjson& out) {
             currentDefinition_ = layout_.top;
         AttachNames();
         canvas_->SetLayout(layout_, currentDefinition_);
+        if (!pendingFocusQuery_.empty()) {
+            const std::string focusQuery = std::move(pendingFocusQuery_);
+            pendingFocusQuery_.clear();
+            OpenBlockGroupForCellType(focusQuery);
+        }
     }
     RefreshIssues();
     if (!searchQuery_.empty()) {
@@ -3106,10 +3111,54 @@ void SgView::OpenModuleByName(const std::string& moduleName) {
 }
 
 void SgView::OpenBlockGroupForCellType(const std::string& cellType) {
-    (void)cellType;
     if (!canvas_) return;
     canvas_->ExitBlockGroup();
-    SetStatus("Single graph editor ready: click any gate to inspect, drag a wire to edit");
+    const auto defIt = layout_.definitions.find(currentDefinition_);
+    if (defIt == layout_.definitions.end() || defIt->second.nodes.empty()) {
+        pendingFocusQuery_ = cellType;
+        SetStatus("Loading editable schematic...");
+        return;
+    }
+
+    // Parse "rawCellName\tcellType\tdisplayName" (or legacy plain cellType)
+    std::string rawName, targetType = cellType, displayName;
+    const size_t t1 = cellType.find('\t');
+    if (t1 != std::string::npos) {
+        rawName = cellType.substr(0, t1);
+        const size_t t2 = cellType.find('\t', t1 + 1);
+        if (t2 != std::string::npos) {
+            targetType = cellType.substr(t1 + 1, t2 - (t1 + 1));
+            displayName = cellType.substr(t2 + 1);
+        } else {
+            targetType = cellType.substr(t1 + 1);
+        }
+    }
+
+    std::string bestId;
+    int bestScore = 0;
+    for (const auto& pair : defIt->second.nodes) {
+        const SgNode& node = pair.second;
+        int score = 0;
+        if (!rawName.empty() && node.name == rawName) score = 100;
+        else if (!displayName.empty() && node.name == displayName) score = 90;
+        else if (!rawName.empty() && node.name.find(rawName) != std::string::npos) score = 70;
+        else if (!targetType.empty() && node.cellType == targetType) score = 40;
+        if (score > bestScore) {
+            bestScore = score;
+            bestId = pair.first;
+            if (score == 100) break;
+        }
+    }
+
+    if (!bestId.empty()) {
+        canvas_->SelectNode(bestId);
+        canvas_->CentreOnNode(bestId);
+        const auto& hit = defIt->second.nodes.at(bestId);
+        SetStatus(SgFromUtf8("Focused gate: " + (displayName.empty() ? hit.name : displayName) +
+                             " (" + hit.cellType + ") — drag a wire to edit, Alt+Up returns"));
+    } else {
+        SetStatus("Single graph editor ready: click any gate to inspect, drag a wire to edit");
+    }
 }
 
 void SgView::GoUp() {
